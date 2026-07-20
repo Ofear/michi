@@ -16,9 +16,11 @@ Confirm the canonical curriculum validator returns zero issues, migrations are p
 
 ## Deployment
 
-The Sites build emits `dist/client`, `dist/server`, `.openai/hosting.json`, and immutable Drizzle migrations. D1 is bound as `DB`; R2 is bound as `MEDIA`. LiveKit values are optional server secrets and must never use a public client prefix.
+The Sites build emits `dist/client`, `dist/server`, `.openai/hosting.json`, and immutable Drizzle migrations. D1 is bound as `DB`; R2 is bound as `MEDIA`. `wrangler.jsonc` configures the daily 03:00 UTC audio-retention Cron Trigger. LiveKit values are optional server secrets and must never use a public client prefix.
 
 Deploy a build artifact once, run migrations once, perform a learner smoke test with deterministic voice, then enable live voice traffic gradually. Do not publish a new curriculum as part of an infrastructure deploy unless both changes were independently approved.
+
+After deployment, invoke `/cdn-cgi/handler/scheduled?format=json` in an isolated or local environment and verify an `ok` outcome. In production, verify Cron Trigger history plus `audio.retention-delete` audit events; do not use a synthetic expired learner recording outside an approved test tenant.
 
 ## Backup
 
@@ -30,6 +32,8 @@ Before schema migration or curriculum migration:
 4. Restore the export to an isolated environment and run integrity queries.
 
 A backup is not considered valid until an isolated restore succeeds.
+
+The latest local isolated evidence is recorded in `docs/restore-rollback-drill-2026-07-19.md`: D1 schema/migration/count parity, R2 SHA-256 parity, cleanup, and model rollback validation all passed without learner data.
 
 ## Restore
 
@@ -50,4 +54,3 @@ A backup is not considered valid until an isolated restore succeeds.
 ## Incident triage
 
 Start with the correlation id. Follow browser event → API request → learner or audit event → background job or LiveKit room → provider attempt. Confirm whether the learner received a durable local/offline acknowledgment before retrying. Never repair by deleting append-only evidence; append a corrective event and retain the audit trail.
-

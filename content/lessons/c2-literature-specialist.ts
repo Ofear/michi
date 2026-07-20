@@ -1,0 +1,78 @@
+import { defineCommunicationLesson, type CommunicationLessonSeed } from "@/content/lessons/define-communication-lesson";
+
+const c2Lesson = (seed: Omit<CommunicationLessonSeed, "stageId">) => defineCommunicationLesson({ ...seed, stageId: "c2" });
+
+export const c2LiteratureSpecialistLessons = [
+  c2Lesson({
+    id: "c2-literature-voice", curriculumNodeId: "c2-module-literature", durationMinutes: 60,
+    skillIds: ["reading", "kanji", "vocabulary", "pragmatics"], title: "Interpret layered narrative voice", canDo: "Distinguish narrator, focalizer, quoted consciousness, authorial design, and reader inference in a demanding text.",
+    input: { japanese: "『彼には当然のことだった』という文は、語り手の断定にも、人物の自己正当化を映す自由間接話法にも読める。", reading: "‘To him it was obvious’ can be narrator assertion or free indirect discourse reflecting the character’s self-justification.", note: "Nearby diction and later contradiction determine whose evaluation the sentence carries." },
+    notice: { japanese: "誰が知る　｜　誰の語彙　｜　誰が評価　｜　引用標識　｜　後の修正", reading: "who knows | whose diction | who evaluates | quotation marking | later correction", note: "Do not equate narrator, character, and author." },
+    retrieve: { prompt: "What alternative reading is offered?", answer: "人物の自己正当化を映す自由間接話法", distractors: ["必ず作者自身の意見", "会話の直接引用だけ"] },
+    produce: { prompt: "State two plausible owners of an evaluation", modelAnswer: "この『無意味だった』は語り手の評価とも、主人公が後から抱く評価とも読めます。" },
+    reflect: { japanese: "解釈を、文体上の証拠に結びつけます。", reading: "I tie interpretation to stylistic evidence.", note: "Preserve ambiguity when the text sustains it." },
+  }),
+  c2Lesson({
+    id: "c2-literature-ambiguity", curriculumNodeId: "c2-module-literature", durationMinutes: 60,
+    skillIds: ["reading", "writing", "kanji", "vocabulary"], title: "Analyze productive ambiguity", canDo: "Show how syntax, reference, image, or omission sustains multiple readings and what each contributes.",
+    input: { japanese: "『それでも門は開いていた』の門は、物理的な入口であると同時に、拒絶されなかった可能性を示す比喩でもある。", reading: "‘Still, the gate was open’ is a physical entrance and a metaphor for a possibility not refused.", note: "The literal scene supports rather than disappears beneath the figurative reading." },
+    notice: { japanese: "文字どおり　｜　比喩　｜　指示の曖昧さ　｜　反復　｜　解決されない効果", reading: "literal | figurative | reference ambiguity | recurrence | unresolved effect", note: "Ambiguity is not automatically a flaw to eliminate." },
+    retrieve: { prompt: "What two levels coexist?", answer: "物理的な入口と拒絶されない可能性", distractors: ["門が存在しない", "比喩だけで場面は無関係"] },
+    produce: { prompt: "Explain two readings of a recurring light", modelAnswer: "灯りは帰宅場所を示す一方、主人公が捨てきれない期待の像としても反復されます。" },
+    reflect: { japanese: "一つに決めるより、複数の読みが生む効果を説明します。", reading: "I explain what coexistence produces rather than forcing one answer.", note: "Distinguish supported plurality from unrestricted interpretation." },
+  }),
+  c2Lesson({
+    id: "c2-literature-intertext", curriculumNodeId: "c2-module-literature", durationMinutes: 60,
+    skillIds: ["reading", "kanji", "vocabulary", "pragmatics"], title: "Trace intertext without reducing the work", canDo: "Identify quotation, allusion, genre convention, and transformation while preserving the new text’s independent function.",
+    input: { japanese: "古典の『待つ女』の型を借りながら、本作では待つ主体が自ら出発するため、受動性の意味が反転している。", reading: "The work borrows the classical ‘waiting woman’ pattern but reverses passivity when the waiting figure chooses to depart.", note: "The reference matters through transformation, not merely recognition." },
+    notice: { japanese: "参照元　｜　共有する形式　｜　変えた点　｜　新しい文脈での効果", reading: "source | shared form | alteration | effect in new context", note: "A reference claim should be supported by textual or historical evidence." },
+    retrieve: { prompt: "What reverses the convention?", answer: "待つ主体が自ら出発する", distractors: ["古典をそのまま再現する", "待つ人物が登場しない"] },
+    produce: { prompt: "Explain how a modern work transforms a proverb", modelAnswer: "ことわざを引用しますが、結末では逆の行動を成功させ、元の教訓を問い直しています。" },
+    reflect: { japanese: "参照を見つけること自体を、解釈の結論にしません。", reading: "I do not treat reference detection as the end of interpretation.", note: "Explain why the transformation matters here." },
+  }),
+  c2Lesson({
+    id: "c2-literature-aesthetic", curriculumNodeId: "c2-module-literature", durationMinutes: 60,
+    skillIds: ["reading", "writing", "speaking", "pragmatics"], title: "Argue for an aesthetic effect", canDo: "Connect form, rhythm, image, genre expectation, and reader positioning to a defensible account of aesthetic effect.",
+    input: { japanese: "短い断片が反復されることで、出来事の連続性より記憶の侵入が前景化し、読者も時間を組み立て直す立場に置かれる。", reading: "Repeated fragments foreground intrusive memory over event continuity, positioning the reader to reconstruct time.", note: "The claim links formal fragmentation to reader activity and thematic effect." },
+    notice: { japanese: "形式上の選択　｜　反復／逸脱　｜　読者の処理　｜　感情・思想上の効果", reading: "formal choice | repetition/deviation | reader processing | affect/idea", note: "‘Beautiful’ or ‘powerful’ needs an account of how the text produces the judgment." },
+    retrieve: { prompt: "What must the reader do?", answer: "断片から時間を組み立て直す", distractors: ["出来事を順番どおり受け取るだけ", "形式を無視する"] },
+    produce: { prompt: "Link sentence rhythm to emotional effect", modelAnswer: "長い並列文が息継ぎを遅らせ、語り手が止められない思考を読者にも体験させます。" },
+    reflect: { japanese: "自分の反応を、他の読者にも検討できる証拠にします。", reading: "I make my response examinable through textual evidence.", note: "Allow for alternative aesthetic responses." },
+  }),
+  c2Lesson({
+    id: "c2-specialist-map", curriculumNodeId: "c2-module-specialist-discourse", durationMinutes: 60,
+    skillIds: ["reading", "listening", "vocabulary", "writing"], title: "Map a new specialist discourse", canDo: "Identify field actors, document genres, core processes, epistemic standards, and high-consequence terms before participating.",
+    input: { japanese: "まず、誰が判断し、どの文書が根拠となり、どの用語が法的・技術的な状態を変えるかを整理します。", reading: "First map who decides, which documents count as evidence, and which terms change legal or technical status.", note: "Discourse transfer begins with institutional practice, not a decontextualized word list." },
+    notice: { japanese: "関係者　｜　文書ジャンル　｜　工程　｜　証拠基準　｜　状態を変える用語", reading: "actors | genres | process | evidence standards | status-changing terms", note: "Rely on authoritative field sources and qualified practitioners." },
+    retrieve: { prompt: "Which terms need highest caution?", answer: "法的・技術的な状態を変える用語", distractors: ["最も長い単語", "日常語すべて"] },
+    produce: { prompt: "Plan entry into an unfamiliar regulatory field", modelAnswer: "担当機関、承認工程、現行ガイドライン、申請書式、承認と受理の用語差から確認します。" },
+    reflect: { japanese: "言葉を覚える前に、その言葉が何をするか調べます。", reading: "Before memorizing terms, I learn what actions they perform.", note: "Keep the map versioned as the field changes." },
+  }),
+  c2Lesson({
+    id: "c2-specialist-terminology", curriculumNodeId: "c2-module-specialist-discourse", durationMinutes: 60,
+    skillIds: ["reading", "writing", "vocabulary", "kanji"], title: "Acquire terminology from reliable usage", canDo: "Build a concept-and-collocation record from authoritative examples, definitions, exclusions, and near-neighbor contrasts.",
+    input: { japanese: "用語集の定義だけでなく、公式文書で何と共起し、どの状態では使えないかを確認します。", reading: "Beyond the glossary definition, check official collocations and states where the term does not apply.", note: "Negative applicability and genre behavior prevent plausible but dangerous misuse." },
+    notice: { japanese: "概念　｜　定義　｜　典型共起　｜　非該当例　｜　近接概念　｜　出典版", reading: "concept | definition | collocation | nonexample | neighbor | source version", note: "Do not treat machine-generated terminology as authoritative." },
+    retrieve: { prompt: "What prevents overextension?", answer: "使えない状態と近接概念の確認", distractors: ["定義を一度読むだけ", "長い表現を選ぶ"] },
+    produce: { prompt: "Contrast application acceptance and approval", modelAnswer: "『受理』は申請を受け付けた状態で、『承認』は内容を認めた判断です。文書上は区別します。" },
+    reflect: { japanese: "出典と版を残し、用語の変更を追えるようにします。", reading: "I retain source and version so terminology changes are traceable.", note: "Ask a field expert when misuse has material consequences." },
+  }),
+  c2Lesson({
+    id: "c2-specialist-participate", curriculumNodeId: "c2-module-specialist-discourse", durationMinutes: 60,
+    skillIds: ["listening", "speaking", "interaction", "register"], title: "Participate before full domain mastery", canDo: "Use transparent scope, expert questions, provisional paraphrase, and record checking to contribute safely in an unfamiliar specialty.",
+    input: { japanese: "専門外なので確認させてください。ここでいう『有意』は統計的な意味で、実務上重要という意味ではないですね。", reading: "I am outside the specialty, so let me confirm: ‘significant’ here is statistical, not necessarily practically important, correct?", note: "The participant declares scope and tests a high-risk false equivalence." },
+    notice: { japanese: "自分の範囲　｜　用語確認　｜　暫定要約　｜　専門家の訂正　｜　記録照合", reading: "scope | term check | provisional summary | expert correction | record check", note: "Advanced language does not substitute for domain authorization." },
+    retrieve: { prompt: "What distinction is checked?", answer: "統計的有意と実務的重要性", distractors: ["専門家と非専門家の価値", "日本語と英語"] },
+    produce: { prompt: "Check whether a legal term implies final approval", modelAnswer: "法律の専門ではないため確認します。この『受理』は、内容の承認まで意味するわけではないですね。" },
+    reflect: { japanese: "流暢さで専門性の不足を隠しません。", reading: "I do not use fluency to conceal a domain limit.", note: "Escalate decisions to authorized expertise." },
+  }),
+  c2Lesson({
+    id: "c2-specialist-transfer", curriculumNodeId: "c2-module-specialist-discourse", durationMinutes: 60,
+    skillIds: ["speaking", "writing", "interaction", "pragmatics"], title: "Transfer specialist meaning across audiences", canDo: "Re-express a specialist claim for another audience while preserving definitions, uncertainty, decision authority, and action consequences.",
+    input: { japanese: "専門家向けの『検出限界未満』を、一般向けに『ゼロと証明されたのではなく、この方法では測れないほど低い』と説明します。", reading: "Explain ‘below detection limit’ as ‘not proven zero, but too low for this method to measure.’", note: "The transfer preserves the crucial difference between absence and measurement limit." },
+    notice: { japanese: "専門概念　｜　残すべき区別　｜　対象読者　｜　必要な行動　｜　誤解の危険", reading: "concept | invariant distinction | audience | action | misreading risk", note: "Simplification is successful only if decision-relevant meaning survives." },
+    retrieve: { prompt: "What must not be claimed?", answer: "値がゼロと証明された", distractors: ["測定法に限界がある", "値が低い可能性"] },
+    produce: { prompt: "Explain ‘correlation’ to a decision maker", modelAnswer: "二つが一緒に変化しましたが、一方が原因とはまだ言えません。施策判断には比較検証が必要です。" },
+    reflect: { japanese: "簡単な言葉にしても、権限や不確実性を削りません。", reading: "I do not remove authority boundaries or uncertainty when simplifying.", note: "Have a field expert review high-consequence public wording." },
+  }),
+];

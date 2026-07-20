@@ -6,8 +6,45 @@ import { canonicalCurriculum } from "@/content/curriculum-graph";
 import { getDb } from "@/db";
 import { audioAssets, auditEvents } from "@/db/schema";
 import { ensureLearnerProfile } from "@/lib/learner/profile";
+import { hasProductRole } from "@/lib/auth/authorization";
 import { apiError } from "@/lib/http/api-error";
 import { getMediaBucket } from "@/lib/storage/media";
+
+export async function GET(request: Request) {
+  const user = await getChatGPTUser();
+  if (!user) return apiError(request, "AUTHENTICATION_REQUIRED", "auth", 401);
+  const assetId = new URL(request.url).searchParams.get("id");
+  if (!assetId) return apiError(request, "AUDIO_ASSET_ID_REQUIRED", "invalid", 400);
+
+  const db = getDb();
+  const asset = (await db.select().from(audioAssets).where(and(eq(audioAssets.id, assetId), eq(audioAssets.status, "active"))).limit(1))[0];
+  if (!asset) return apiError(request, "AUDIO_ASSET_NOT_FOUND", "notFound", 404);
+  const isAssessor = await hasProductRole(user.email, ["assessor"]);
+  if (!isAssessor) {
+    const profile = await ensureLearnerProfile(user.email, canonicalCurriculum.id);
+    if (!profile || profile.id !== asset.learnerId) return apiError(request, "AUDIO_ASSET_NOT_FOUND", "notFound", 404);
+  }
+
+  const object = await getMediaBucket().get(asset.objectKey);
+  if (!object?.body) return apiError(request, "AUDIO_OBJECT_NOT_FOUND", "notFound", 404);
+  const correlationId = request.headers.get("x-correlation-id") ?? crypto.randomUUID();
+  await db.insert(auditEvents).values({
+    id: crypto.randomUUID(),
+    actorIdentityKey: user.email.toLowerCase(),
+    action: isAssessor ? "audio.assessor-read" : "audio.owner-read",
+    entityType: "audio-asset",
+    entityId: asset.id,
+    correlationId,
+    detailJson: { purpose: isAssessor ? "assessment-review" : "learner-playback" },
+  });
+  return new Response(object.body, {
+    headers: {
+      "cache-control": "private, no-store",
+      "content-type": object.httpMetadata?.contentType ?? "application/octet-stream",
+      "x-content-type-options": "nosniff",
+    },
+  });
+}
 
 export async function POST(request: Request) {
   const user = await getChatGPTUser();

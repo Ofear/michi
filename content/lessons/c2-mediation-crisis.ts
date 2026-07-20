@@ -1,0 +1,78 @@
+import { defineCommunicationLesson, type CommunicationLessonSeed } from "@/content/lessons/define-communication-lesson";
+
+const c2Lesson = (seed: Omit<CommunicationLessonSeed, "stageId">) => defineCommunicationLesson({ ...seed, stageId: "c2" });
+
+export const c2MediationCrisisLessons = [
+  c2Lesson({
+    id: "c2-mediation-perspectives", curriculumNodeId: "c2-module-mediation", durationMinutes: 58,
+    skillIds: ["listening", "speaking", "interaction", "pragmatics"], title: "Represent perspectives without flattening", canDo: "State each party’s concepts, interests, evidence, emotional stakes, and internal diversity in terms they could recognize.",
+    input: { japanese: "一方は公平性を同一手続きと捉え、他方は異なる条件への調整と捉えています。どちらも恣意性を避けたい点では一致しています。", reading: "One side sees fairness as identical procedure; the other as adjustment to different conditions. Both want to avoid arbitrariness.", note: "The mediation preserves competing fairness concepts while locating a shared concern." },
+    notice: { japanese: "使う概念　｜　守る利害　｜　根拠　｜　感情的意味　｜　内部の違い", reading: "concepts | interests | evidence | emotional meaning | internal variation", note: "Do not produce false symmetry when power, evidence, or harm is asymmetric." },
+    retrieve: { prompt: "What shared concern exists?", answer: "恣意性を避けること", distractors: ["公平性の定義が同じ", "手続きをなくすこと"] },
+    produce: { prompt: "Represent two concepts of responsibility", modelAnswer: "一方は個人の選択を重視し、他方は制度が選択肢を作る責任を重視しています。" },
+    reflect: { japanese: "当事者が自分の立場を認識できる表現か確認します。", reading: "I check whether parties can recognize their own position.", note: "Invite correction before using the map to negotiate." },
+  }),
+  c2Lesson({
+    id: "c2-mediation-concepts", curriculumNodeId: "c2-module-mediation", durationMinutes: 58,
+    skillIds: ["listening", "speaking", "interaction", "vocabulary"], title: "Mediate a conceptual mismatch", canDo: "Detect when shared words organize experience differently and build a working distinction without declaring one worldview the default.",
+    input: { japanese: "両者とも『自立』と言いますが、一方は援助を受けない状態、他方は必要な援助を選べる状態を指しています。", reading: "Both say ‘independence,’ but one means receiving no assistance; the other means being able to choose needed support.", note: "The mediator exposes incompatible definitions hidden by lexical agreement." },
+    notice: { japanese: "同じ語　｜　異なる典型例　｜　境界例　｜　価値との結びつき　｜　作業上の定義", reading: "same term | different prototypes | boundary cases | value ties | working definition", note: "A working definition coordinates this task; it need not settle the concept universally." },
+    retrieve: { prompt: "How do the definitions differ?", answer: "援助なしと援助を選べる状態", distractors: ["両者は完全に同じ", "自立という語を使わない"] },
+    produce: { prompt: "Clarify two meanings of transparency", modelAnswer: "ここでの透明性は、全情報の公開でしょうか。それとも判断基準と責任者を説明できることでしょうか。" },
+    reflect: { japanese: "語を一つに訳すだけで、概念差を消しません。", reading: "I do not erase conceptual difference by mapping both to one word.", note: "Record the task-specific distinction." },
+  }),
+  c2Lesson({
+    id: "c2-mediation-power", curriculumNodeId: "c2-module-mediation", durationMinutes: 57,
+    skillIds: ["listening", "speaking", "interaction", "pragmatics"], title: "Mediate under asymmetric power", canDo: "Make authority, risk, voice, and remedy asymmetries visible while preserving safe participation and procedural clarity.",
+    input: { japanese: "双方に率直な発言を求める前に、評価権を持つ側と評価される側では発言リスクが違うことを扱う必要があります。", reading: "Before asking both sides for candor, we must address different speech risks between evaluators and those evaluated.", note: "Equal invitations do not create equal safety under asymmetric authority." },
+    notice: { japanese: "決定権　｜　発言リスク　｜　情報アクセス　｜　拒否可能性　｜　救済手段", reading: "authority | speech risk | information | ability to refuse | remedy", note: "Neutrality toward process can reproduce substantive domination." },
+    retrieve: { prompt: "What differs between the parties?", answer: "率直に発言するリスク", distractors: ["日本語を話す能力だけ", "会議時間だけ"] },
+    produce: { prompt: "Offer a safer contribution route", modelAnswer: "直属の上司がいる場では言いにくい内容もあるため、匿名の事前意見と個別確認を用意します。" },
+    reflect: { japanese: "声を引き出すことより、話しても害を受けにくい条件を作ります。", reading: "I build safer conditions rather than merely extracting voice.", note: "Escalate safeguarding concerns through authorized channels." },
+  }),
+  c2Lesson({
+    id: "c2-mediation-agreement", curriculumNodeId: "c2-module-mediation", durationMinutes: 57,
+    skillIds: ["speaking", "writing", "interaction", "register"], title: "Build a non-flattening agreement", canDo: "Draft shared action that preserves distinct rationales, unresolved value differences, safeguards, and a route to revision.",
+    input: { japanese: "同じ理由に合意する必要はありません。共通して支持できる行動、各自の理由、懸念、見直し条件を記録します。", reading: "The parties need not agree for the same reason. Record the jointly supported action, each rationale, concerns, and review conditions.", note: "An overlapping agreement permits cooperation without artificial conceptual consensus." },
+    notice: { japanese: "共同行動　｜　異なる理由　｜　残る不一致　｜　安全策　｜　見直し", reading: "joint action | distinct reasons | remaining disagreement | safeguards | review", note: "Do not force reconciliation when coexistence or bounded coordination is the legitimate outcome." },
+    retrieve: { prompt: "What need not be identical?", answer: "行動を支持する理由", distractors: ["共同行動", "見直し条件"] },
+    produce: { prompt: "Draft agreement despite different fairness concepts", modelAnswer: "理由の違いを残したまま、申請者が手続きか個別調整を選べる試験を行い、半年後に公平性を再評価します。" },
+    reflect: { japanese: "合意文が、弱い側にだけ曖昧な負担を残していないか確認します。", reading: "I check that ambiguity does not shift burden onto the less powerful party.", note: "Specify remedy and escalation." },
+  }),
+  c2Lesson({
+    id: "c2-crisis-known-unknown", curriculumNodeId: "c2-module-crisis-communication", durationMinutes: 55,
+    skillIds: ["speaking", "writing", "register", "pragmatics"], title: "Separate known, unknown, and under investigation", canDo: "Communicate verified facts, credible risks, unknowns, actions, and update timing without false reassurance or speculation.",
+    input: { japanese: "現在確認できているのは一部サービスの停止です。原因と影響範囲は調査中です。代替手段を開始し、次回は15時に更新します。", reading: "Confirmed: partial service outage. Cause and scope are under investigation. Alternatives are active; next update is at 15:00.", note: "The statement organizes evidence status and gives immediate action plus a time-bounded update." },
+    notice: { japanese: "確認済み　｜　可能性　｜　不明　｜　対応中　｜　次回更新", reading: "confirmed | possible | unknown | action | next update", note: "‘No evidence yet’ is not the same as ‘no risk.’" },
+    retrieve: { prompt: "What remains unknown?", answer: "原因と影響範囲", distractors: ["一部サービスが停止したこと", "次回更新時刻"] },
+    produce: { prompt: "Issue a bounded initial safety update", modelAnswer: "煙が発生したことは確認済みです。原因は不明です。建物から離れ、16時の公式更新を確認してください。" },
+    reflect: { japanese: "情報がない部分を、安心させる推測で埋めません。", reading: "I do not fill missing information with reassuring speculation.", note: "Use the official incident command and legal process." },
+  }),
+  c2Lesson({
+    id: "c2-crisis-action", curriculumNodeId: "c2-module-crisis-communication", durationMinutes: 55,
+    skillIds: ["speaking", "writing", "interaction", "register"], title: "Prioritize actionable crisis language", canDo: "Give audience-specific action, timing, location, exceptions, accessibility support, and verification route under pressure.",
+    input: { japanese: "A棟の方は西口から退避してください。エレベーターは使わず、移動支援が必要な方は内線9へ連絡してください。", reading: "People in Building A: evacuate via west exit. Do not use elevators; call extension 9 for mobility assistance.", note: "The message specifies audience, route, prohibition, and accessible alternative." },
+    notice: { japanese: "対象　｜　今する行動　｜　場所　｜　期限　｜　例外　｜　支援　｜　確認先", reading: "audience | action now | location | time | exception | support | source", note: "Background explanation follows immediate safety action." },
+    retrieve: { prompt: "Who should call extension 9?", answer: "移動支援が必要な人", distractors: ["全員が必ず", "西口を使える人だけ"] },
+    produce: { prompt: "Give a boil-water action with timeframe", modelAnswer: "対象地域では、明日正午まで飲用水を一分以上沸騰させてください。乳幼児向け支援は市の窓口で案内します。" },
+    reflect: { japanese: "最も必要な人が実行できる形式と経路を用意します。", reading: "I provide formats and routes usable by those most affected.", note: "Coordinate translation and accessible delivery." },
+  }),
+  c2Lesson({
+    id: "c2-crisis-correct", curriculumNodeId: "c2-module-crisis-communication", durationMinutes: 55,
+    skillIds: ["speaking", "writing", "interaction", "pragmatics"], title: "Correct crisis information visibly", canDo: "Issue a correction that identifies the wrong statement, supplies verified replacement, explains action impact, and timestamps the change.",
+    input: { japanese: "訂正します。先ほど『全線停止』とお伝えしましたが、正しくは東区間のみ停止です。西区間は運行中です。14時20分現在。", reading: "Correction: we previously said all lines stopped. Only the east section is stopped; west remains operating. As of 14:20.", note: "The correction makes both error and replacement visible so prior recipients can update." },
+    notice: { japanese: "誤情報　｜　正しい情報　｜　行動への影響　｜　時刻　｜　拡散経路", reading: "wrong claim | correction | action impact | timestamp | channels", note: "Quietly editing one page does not correct information already distributed elsewhere." },
+    retrieve: { prompt: "Which section still operates?", answer: "西区間", distractors: ["東区間", "全線停止"] },
+    produce: { prompt: "Correct an evacuation location", modelAnswer: "訂正です。集合場所は北門ではなく南門です。すでに北門へ向かった方は係員の案内に従ってください。" },
+    reflect: { japanese: "誤りを隠すより、訂正を見つけやすくします。", reading: "I make the correction discoverable rather than hiding the error.", note: "Audit the original and corrected versions." },
+  }),
+  c2Lesson({
+    id: "c2-crisis-accountability", curriculumNodeId: "c2-module-crisis-communication", durationMinutes: 55,
+    skillIds: ["speaking", "writing", "register", "pragmatics"], title: "Communicate accountability before full causality", canDo: "Acknowledge impact, state operational responsibility and remedy, preserve causal uncertainty, and commit to evidence-based updates.",
+    input: { japanese: "原因の確定には時間が必要ですが、当社のサービス停止で皆様に影響が出たこと、復旧と支援に責任を持つことは明確です。", reading: "Determining cause takes time, but our outage affected people and we are responsible for restoration and support.", note: "Operational accountability does not require inventing a premature causal conclusion." },
+    notice: { japanese: "被害・影響　｜　現在の責任　｜　原因調査　｜　救済　｜　再発防止の時点", reading: "impact | current responsibility | investigation | remedy | prevention timing", note: "Legal conclusions require qualified authority, but human impact should not be erased by legal caution." },
+    retrieve: { prompt: "What responsibility is accepted now?", answer: "復旧と影響を受けた人への支援", distractors: ["未確認原因の断定", "影響がないという主張"] },
+    produce: { prompt: "Acknowledge harm while investigation continues", modelAnswer: "原因は調査中ですが、誤案内で不利益が生じたことをお詫びし、個別支援と訂正に責任を持ちます。" },
+    reflect: { japanese: "原因の不確実性を、影響への無関心として表現しません。", reading: "I do not let causal uncertainty sound like indifference to impact.", note: "Update remedy and prevention commitments as evidence develops." },
+  }),
+];

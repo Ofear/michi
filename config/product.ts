@@ -24,16 +24,34 @@ const productConfigSchema = z.object({
   defaultLocale: z.enum(["en", "ja", "he", "ar"]),
   locales: z.array(localeSchema).min(1),
   navigation: z.array(navigationSchema).min(1),
+  onboarding: z.object({
+    defaultDisplayMode: z.enum(["kana", "furigana", "kanji", "romaji"]),
+    experienceOptions: z.array(z.object({
+      id: z.string().min(1),
+      labelKey: z.string().min(1),
+      placementStageId: z.enum(["a0", "a1", "a2", "b1", "b2", "c1", "c2"]),
+    })).min(1),
+  }),
   learningPolicy: z.object({
     interactionReadyStage: z.literal("b1"),
     defaultDailyMinutes: z.number().int().positive(),
     masteryThreshold: z.number().min(0).max(1),
     reviewRetentionTarget: z.number().min(0).max(1),
+    evidenceHalfLifeDays: z.number().int().positive(),
+    weeklyStudyDays: z.number().int().positive(),
     dailyPaceOptions: z.array(z.number().int().positive()).min(1),
   }),
   curriculumPolicy: z.object({
     defaultMigrationBatchSize: z.number().int().positive(),
     maxMigrationBatchSize: z.number().int().positive(),
+    studioIssuePreviewLimit: z.number().int().positive(),
+  }),
+  assessmentPolicy: z.object({
+    assessorQueuePageSize: z.number().int().positive(),
+    rubricScoreOptions: z.array(z.number().min(0).max(1)).min(2),
+  }),
+  operations: z.object({
+    audioRetentionBatchSize: z.number().int().positive(),
   }),
   privacy: z.object({
     voiceConsentVersion: z.string().min(1),
@@ -103,16 +121,39 @@ export const productConfig = productConfigSchema.parse({
     { id: "progress", labelKey: "nav.progress", icon: "progress" },
     { id: "profile", labelKey: "nav.profile", icon: "profile" },
   ],
+  onboarding: {
+    defaultDisplayMode: "furigana",
+    experienceOptions: [
+      { id: "none", labelKey: "onboarding.noExperience", placementStageId: "a0" },
+      { id: "some", labelKey: "onboarding.someExperience", placementStageId: "a0" },
+      { id: "conversation", labelKey: "onboarding.conversationExperience", placementStageId: "a1" },
+      { id: "routine", labelKey: "onboarding.routineExperience", placementStageId: "a2" },
+      { id: "sustained", labelKey: "onboarding.sustainedExperience", placementStageId: "b1" },
+      { id: "nuanced", labelKey: "onboarding.nuancedExperience", placementStageId: "b2" },
+      { id: "expert", labelKey: "onboarding.expertExperience", placementStageId: "c1" },
+      { id: "mastery", labelKey: "onboarding.masteryExperience", placementStageId: "c2" },
+    ],
+  },
   learningPolicy: {
     interactionReadyStage: "b1",
     defaultDailyMinutes: 20,
     masteryThreshold: 0.8,
     reviewRetentionTarget: 0.9,
+    evidenceHalfLifeDays: 30,
+    weeklyStudyDays: 5,
     dailyPaceOptions: [10, 20, 30],
   },
   curriculumPolicy: {
     defaultMigrationBatchSize: 100,
     maxMigrationBatchSize: 500,
+    studioIssuePreviewLimit: 40,
+  },
+  assessmentPolicy: {
+    assessorQueuePageSize: 50,
+    rubricScoreOptions: [0, 0.25, 0.5, 0.75, 1],
+  },
+  operations: {
+    audioRetentionBatchSize: 100,
   },
   privacy: {
     voiceConsentVersion: "2026-07-19",

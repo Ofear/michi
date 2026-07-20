@@ -1,0 +1,78 @@
+import { defineCommunicationLesson, type CommunicationLessonSeed } from "@/content/lessons/define-communication-lesson";
+
+const b1Lesson = (seed: Omit<CommunicationLessonSeed, "stageId">) => defineCommunicationLesson({ ...seed, stageId: "b1" });
+
+export const b1ListeningOpinionLessons = [
+  b1Lesson({
+    id: "b1-listening-discourse-map", curriculumNodeId: "b1-module-connected-listening", durationMinutes: 35,
+    skillIds: ["listening", "interaction", "vocabulary", "pragmatics"], title: "Map the speaker’s direction", canDo: "Use discourse markers to track topic, contrast, reason, and conclusion in connected everyday speech.",
+    input: { japanese: "最初は電車で行くつもりだったんですが、雨がひどくて。それで、結局タクシーにしました。", reading: "At first I planned to go by train, but the rain was heavy. So in the end I took a taxi.", note: "最初は frames the original plan, んですが opens a contrast, それで gives the consequence, and 結局 marks the final outcome." },
+    notice: { japanese: "最初は → でも／んですが → それで → 結局", reading: "initial state → contrast → consequence → outcome", note: "Do not treat every clause equally. The final decision often comes after a contrast marker." },
+    retrieve: { prompt: "What was the final transport choice?", answer: "タクシー", distractors: ["電車", "まだ決めていない"] },
+    produce: { prompt: "Explain an original plan, a problem, and the final choice", modelAnswer: "最初は歩くつもりでしたが、暑かったので、結局バスにしました。" },
+    reflect: { japanese: "つまり、最後はタクシーで行ったんですね。", reading: "So in the end you went by taxi, correct?", note: "Confirm the outcome rather than repeating every detail of the account." },
+  }),
+  b1Lesson({
+    id: "b1-listening-spoken-forms", curriculumNodeId: "b1-module-connected-listening", durationMinutes: 35,
+    skillIds: ["listening", "interaction", "grammar", "vocabulary"], title: "Recognize common spoken compression", canDo: "Recognize frequent contracted forms in ordinary speech while responding in clear Japanese.",
+    input: { japanese: "何してるの？　ちょっと待ってて。　もう行かなきゃ。", reading: "What are you doing? Wait a moment. I have to go now.", note: "ている may sound like てる, ていて like てて, and なければ like なきゃ in casual speech. Recognition does not require copying every form." },
+    notice: { japanese: "している → してる　｜　待っていて → 待ってて　｜　行かなければ → 行かなきゃ", reading: "doing | keep waiting | have to go", note: "Relationship and setting determine whether the compressed form is appropriate for your own response." },
+    retrieve: { prompt: "What does もう行かなきゃ communicate?", answer: "もう行かなければなりません", distractors: ["もう行ってはいけません", "もう行ったことがあります"] },
+    produce: { prompt: "Respond politely that you are waiting at the entrance", modelAnswer: "今、入口で待っています。" },
+    reflect: { japanese: "すみません。『行かなきゃ』は、今すぐですか。", reading: "Sorry—does ‘have to go’ mean right now?", note: "Clarify the practical implication when a compressed form is understood only partly." },
+  }),
+  b1Lesson({
+    id: "b1-listening-ellipsis", curriculumNodeId: "b1-module-connected-listening", durationMinutes: 35,
+    skillIds: ["listening", "interaction", "grammar", "pragmatics"], title: "Recover omitted information", canDo: "Infer a familiar omitted subject or object and verify it when the action would otherwise be ambiguous.",
+    input: { japanese: "もう送りました。たぶん、明日届くと思います。", reading: "I already sent it. I think it will probably arrive tomorrow.", note: "The item and recipient may be omitted because they are active in context. Verb choice and prior turns carry the reference." },
+    notice: { japanese: "送りました → 何を、誰に？　｜　届きます → 何が、どこに？", reading: "sent → what, to whom? | arrive → what, where?", note: "Infer only as far as the context supports. Ask when a wrong referent would change the next action." },
+    retrieve: { prompt: "Which question repairs an unclear recipient?", answer: "誰に送りましたか", distractors: ["いつ届きましたか", "何時に送りますか"] },
+    produce: { prompt: "Confirm that the speaker means the hotel sent the luggage", modelAnswer: "ホテルが荷物を送ったということですか。" },
+    reflect: { japanese: "『それ』は、予約の確認メールのことですか。", reading: "By ‘that,’ do you mean the reservation confirmation email?", note: "Name the candidate referent instead of asking only 何ですか when you already have a strong hypothesis." },
+  }),
+  b1Lesson({
+    id: "b1-listening-targeted-summary", curriculumNodeId: "b1-module-connected-listening", durationMinutes: 35,
+    skillIds: ["listening", "speaking", "interaction", "pragmatics"], title: "Clarify and summarize connected speech", canDo: "Request one missing relationship and summarize the main line of a natural-speed explanation.",
+    input: { japanese: "途中までは分かりましたが、予約が必要な理由をもう一度説明していただけますか。", reading: "I understood up to a point, but could you explain again why a reservation is necessary?", note: "State what was understood, identify the missing relationship, and request only that explanation again." },
+    notice: { japanese: "どこまで分かったか　＋　何が分からないか　＋　どうしてほしいか", reading: "understood boundary + missing point + requested repair", note: "This structure keeps clarification collaborative and demonstrates active listening." },
+    retrieve: { prompt: "Which request targets only the missing reason?", answer: "予約が必要な理由をもう一度説明していただけますか", distractors: ["全部、最初からお願いします", "予約をもう一つお願いします"] },
+    produce: { prompt: "Ask for the difference between two routes to be explained again", modelAnswer: "二つのルートの違いを、もう一度説明していただけますか。" },
+    reflect: { japanese: "要するに、事前に予約すれば追加料金はかからないんですね。", reading: "In short, if I reserve in advance, there is no extra charge, correct?", note: "A final summary turns listening into verified, actionable understanding." },
+  }),
+  b1Lesson({
+    id: "b1-opinion-position", curriculumNodeId: "b1-module-opinions-reasons", durationMinutes: 33,
+    skillIds: ["speaking", "interaction", "grammar", "pragmatics"], title: "State a bounded opinion", canDo: "State a view as a personal judgment and identify the situation where it applies.",
+    input: { japanese: "私としては、短い旅行なら、車より電車のほうが便利だと思います。", reading: "For me, on a short trip, I think the train is more convenient than a car.", note: "私としては marks perspective, なら limits the situation, and と思います presents a considered view." },
+    notice: { japanese: "私としては　｜　〜の場合は　｜　〜と思います", reading: "from my perspective | in the case of | I think", note: "A bounded claim is easier to discuss than presenting a preference as universally true." },
+    retrieve: { prompt: "Which phrase marks the statement as your perspective?", answer: "私としては", distractors: ["必ず", "みんなは"] },
+    produce: { prompt: "Give your view about cash for a short stay", modelAnswer: "私としては、短い滞在でも、少し現金を持ったほうがいいと思います。" },
+    reflect: { japanese: "どんな場合でもそう思いますか。", reading: "Do you think that in every situation?", note: "Invite the limits of a claim before treating disagreement as a contradiction." },
+  }),
+  b1Lesson({
+    id: "b1-opinion-linked-reasons", curriculumNodeId: "b1-module-opinions-reasons", durationMinutes: 33,
+    skillIds: ["speaking", "interaction", "grammar", "vocabulary"], title: "Support a view with linked reasons", canDo: "Give two connected reasons and distinguish the main reason from supporting detail.",
+    input: { japanese: "電車をおすすめします。時間が読みやすいですし、運転しなくてもいいからです。特に、冬は安心です。", reading: "I recommend the train. Its timing is predictable, and you do not have to drive. It is especially reassuring in winter.", note: "し can accumulate reasons; からです closes the explanation; 特に highlights the most relevant context." },
+    notice: { japanese: "理由1ですし、理由2からです。特に…", reading: "reason one, and because reason two; especially…", note: "Choose reasons that directly support the recommendation rather than adding unrelated facts." },
+    retrieve: { prompt: "Which detail is highlighted as especially relevant?", answer: "冬は安心", distractors: ["電車を運転する", "時間が分からない"] },
+    produce: { prompt: "Recommend one lodging option with two reasons", modelAnswer: "このホテルをおすすめします。駅に近いですし、24時間スタッフがいるからです。" },
+    reflect: { japanese: "一番大きな理由は何ですか。", reading: "What is the biggest reason?", note: "When several reasons appear, ask which one should drive the decision." },
+  }),
+  b1Lesson({
+    id: "b1-opinion-example-evidence", curriculumNodeId: "b1-module-opinions-reasons", durationMinutes: 32,
+    skillIds: ["speaking", "reading", "interaction", "pragmatics"], title: "Separate example from evidence", canDo: "Support an everyday opinion with a relevant example while avoiding an unsupported generalization.",
+    input: { japanese: "例えば、先月このサービスを使ったときは、変更にすぐ対応してもらえました。", reading: "For example, when I used this service last month, they handled a change quickly.", note: "例えば introduces one case. It supports the speaker’s experience but does not prove that every future case will be identical." },
+    notice: { japanese: "例えば　｜　私の経験では　｜　案内によると", reading: "for example | in my experience | according to the information", note: "Name the source and scope so the listener can weigh the claim appropriately." },
+    retrieve: { prompt: "Which phrase limits the claim to personal experience?", answer: "私の経験では", distractors: ["必ず", "誰でも"] },
+    produce: { prompt: "Support a recommendation with one bounded experience", modelAnswer: "私の経験では、このアプリは旅行中にも使いやすかったです。例えば、オフラインでも地図が見られました。" },
+    reflect: { japanese: "それはいつの情報ですか。今も同じですか。", reading: "When is that information from? Is it still the same now?", note: "Check date and current applicability before acting on an example about services or rules." },
+  }),
+  b1Lesson({
+    id: "b1-opinion-disagree", curriculumNodeId: "b1-module-opinions-reasons", durationMinutes: 32,
+    skillIds: ["listening", "speaking", "interaction", "pragmatics"], title: "Respond to a different view", canDo: "Acknowledge another person’s reason, state a different constraint, and preserve a workable discussion.",
+    input: { japanese: "確かに電車は速いですね。ただ、荷物が多いので、今回は車のほうがいいと思います。", reading: "It is true that the train is fast. However, because we have a lot of luggage, I think a car is better this time.", note: "確かに acknowledges the valid point; ただ introduces a constraint that changes the decision." },
+    notice: { japanese: "確かに…　ただ…　今回は…", reading: "that is true | however | this time", note: "The response disagrees with the conclusion without dismissing the other person’s reasoning." },
+    retrieve: { prompt: "Which phrase acknowledges the other view before disagreeing?", answer: "確かに", distractors: ["絶対に違います", "関係ありません"] },
+    produce: { prompt: "Acknowledge price but choose convenience this time", modelAnswer: "確かに少し高いですね。ただ、時間がないので、今回は便利なほうにしましょう。" },
+    reflect: { japanese: "では、何を優先するか決めましょう。", reading: "Then let’s decide what to prioritize.", note: "Move from competing opinions to an explicit decision criterion." },
+  }),
+];

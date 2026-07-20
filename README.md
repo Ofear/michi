@@ -1,6 +1,8 @@
 # Michi Japanese
 
-Michi is an open-source-first, multilingual Japanese learning platform for adults. It combines a responsive learner application, configurable A0–C2 curriculum graph, evidence-based mastery, FSRS review, offline progress, protected curriculum authoring, human-reviewed assessment, and replaceable LiveKit voice infrastructure.
+Michi is an open-source-first, multilingual Japanese learning platform for adults. The current technical preview combines a responsive learner application, configurable A0–C2 curriculum graph, server-derived mastery, persisted FSRS review, offline progress, protected curriculum lifecycle APIs, human-reviewed assessment rules, and replaceable LiveKit voice infrastructure.
+
+The platform is under active development. A0 through C2 have complete planned draft lesson minutes, runnable scenarios, and executable human-review assessment definitions. The release validator reports zero missing lesson, scenario, or assessment coverage, but blocks publication until all 365 lessons, 7 scenarios, and 7 assessments receive qualified review.
 
 The first major destination is **Japan Interaction Ready** at B1: the learner can handle food, transport, social interaction, and problem resolution with a trained human reviewer making the final certification decision.
 
@@ -22,6 +24,7 @@ Use Node.js 24 LTS.
 
 ```bash
 npm install
+npm run db:migrate:local
 npm run dev
 ```
 
@@ -49,22 +52,26 @@ npm audit --omit=dev
 
 `npm test` runs domain tests, builds the Cloudflare application, and validates emitted server, PWA, hosting, and migration artifacts.
 
+The Worker runs the configured audio-retention cleanup at 03:00 UTC through a Cloudflare Cron Trigger. Local cron behavior can be exercised against a running dev server at `/cdn-cgi/handler/scheduled?format=json` after local migrations are applied.
+
 ## Product surfaces
 
 - `/` — responsive learner app, onboarding, path, practice, progress, preferences, and assessment destination
 - `/studio` — identity- and role-protected curriculum studio
+- `/assessments` — assessor-only evidence queue and complete human rubric workspace
+- `/api/learner` — server-authoritative plan, mastery, review queue, and adaptive next activity
 - `/api/learning-events` — idempotent append-only learner evidence
 - `/api/curriculum` — validate, clone, publish, retire, dry-run, and execute bounded curriculum migrations
 - `/api/voice/session` — authenticated LiveKit session or deterministic fallback
 - `/api/media/audio` — consented audio upload and ownership-checked deletion
-- `/api/assessment` — task evidence, review submission, and assessor-only decisions
+- `/api/assessment` — task evidence, review submission, assessor queue, and assessor-only decisions
 
 ## Configuration and content
 
 - `config/product.ts` — locales, policy thresholds, privacy, PWA, and feature flags
 - `config/model-registry.ts` — capability, provider, version, state, quality, latency, license, privacy, region, and rollback
 - `content/syllabus.ts` — shared A0–C2 syllabus and goal-path electives
-- `content/curriculum-graph.ts` — published version, nodes, edges, paths, and migration map
+- `content/curriculum-graph.ts` — draft version, nodes, edges, paths, and migration map
 - `content/assessments.ts` — Japan Interaction Ready tasks and human rubric
 - `content/messages.ts` — interface localization catalogs with explicit English fallback
 
@@ -78,3 +85,5 @@ npm audit --omit=dev
 - `docs/security-and-privacy.md` — authorization, data handling, audio retention, and audit boundaries
 
 The original goal, complete requirements, research decisions, delivery plan, and acceptance criteria are preserved under `.agents/`.
+
+Current completion evidence is in `docs/completion-audit-2026-07-19.md` and `.agents/acceptance-validations/michi-platform-validation.md`. Do not treat a structurally valid graph or passing build as a complete course.

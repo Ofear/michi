@@ -1,6 +1,7 @@
-/** Cloudflare Worker entry point for the vinext-starter template. */
+/** Cloudflare Worker entry point for Michi Japanese. */
 import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } from "vinext/server/image-optimization";
 import handler from "vinext/server/app-router-entry";
+import { enforceAudioRetention } from "@/lib/jobs/audio-retention";
 
 interface Env {
   ASSETS: Fetcher;
@@ -48,6 +49,15 @@ const worker = {
 
     const response = await handler.fetch(correlatedRequest, env, ctx);
     return withSecurityHeaders(response, url.protocol === "https:", correlationId);
+  },
+  async scheduled(controller: ScheduledController, env: Env): Promise<void> {
+    try {
+      const result = await enforceAudioRetention(env, new Date(controller.scheduledTime));
+      console.log("audio retention completed", { ...result, scheduledTime: controller.scheduledTime });
+    } catch (error) {
+      console.error("audio retention failed", error instanceof Error ? { name: error.name, message: error.message } : { name: "unknown" });
+      throw error;
+    }
   },
 };
 

@@ -1,0 +1,78 @@
+import { defineCommunicationLesson, type CommunicationLessonSeed } from "@/content/lessons/define-communication-lesson";
+
+const b1Lesson = (seed: Omit<CommunicationLessonSeed, "stageId">) => defineCommunicationLesson({ ...seed, stageId: "b1" });
+
+export const b1NarrativeDecisionLessons = [
+  b1Lesson({
+    id: "b1-narrative-setting", curriculumNodeId: "b1-module-experience-narrative", durationMinutes: 33,
+    skillIds: ["speaking", "listening", "grammar", "vocabulary"], title: "Set up an experience", canDo: "Orient a listener to when, where, who, and the original purpose of a personal experience.",
+    input: { japanese: "去年の秋、友達と東北を旅行したとき、山の小さな旅館に泊まりました。", reading: "Last autumn, when I traveled in Tohoku with a friend, we stayed at a small mountain inn.", note: "A compact setting gives time, companions, region, and the main event before adding detail." },
+    notice: { japanese: "いつ　＋　誰と　＋　どこで　＋　何をした", reading: "when + with whom + where + what happened", note: "Do not front-load every background fact. Give only what the listener needs to follow the event." },
+    retrieve: { prompt: "Which phrase establishes the time?", answer: "去年の秋", distractors: ["友達と", "小さな旅館"] },
+    produce: { prompt: "Open a story about a first solo trip to Osaka", modelAnswer: "三年前、初めて一人で大阪を旅行したときのことです。" },
+    reflect: { japanese: "そのとき、何のために行ったんですか。", reading: "What did you go there for at that time?", note: "A purpose question helps the listener understand why later events mattered." },
+  }),
+  b1Lesson({
+    id: "b1-narrative-turning-point", curriculumNodeId: "b1-module-experience-narrative", durationMinutes: 33,
+    skillIds: ["speaking", "listening", "grammar", "interaction"], title: "Mark a turning point", canDo: "Move from an expected sequence to the event that changed what happened next.",
+    input: { japanese: "順調に進んでいたんですが、途中で急に雪が降り始めて、道が通れなくなりました。", reading: "Things were going smoothly, but snow suddenly began falling on the way, and the road became impassable.", note: "んですが opens the contrast; 急に marks the unexpected change; なくなりました describes the resulting state." },
+    notice: { japanese: "〜ていたんですが　→　急に…　→　〜なくなりました", reading: "was proceeding, but → suddenly → became impossible", note: "The turning point deserves clear timing because it explains all later decisions." },
+    retrieve: { prompt: "What changed the journey?", answer: "急に雪が降り始めた", distractors: ["最初から道がなかった", "旅館を予約した"] },
+    produce: { prompt: "Describe a meeting disrupted by a train suspension", modelAnswer: "会場に向かっていたんですが、急に電車が止まって、時間に間に合わなくなりました。" },
+    reflect: { japanese: "それで、どうすることにしたんですか。", reading: "So what did you decide to do?", note: "Ask for the response to the turning point rather than unrelated background." },
+  }),
+  b1Lesson({
+    id: "b1-narrative-perspective", curriculumNodeId: "b1-module-experience-narrative", durationMinutes: 32,
+    skillIds: ["speaking", "listening", "vocabulary", "pragmatics"], title: "Add perspective and significance", canDo: "Explain how an event felt and why it mattered without losing the factual sequence.",
+    input: { japanese: "そのときは本当に困りましたが、地元の方が助けてくれて、とても心強かったです。", reading: "I was really in trouble then, but a local person helped, which was very reassuring.", note: "The emotional evaluation follows the event and identifies why the help was significant." },
+    notice: { japanese: "困りました　｜　ほっとしました　｜　心強かったです", reading: "was troubled | felt relieved | felt supported", note: "Choose an evaluation that matches the moment rather than adding emotion after every sentence." },
+    retrieve: { prompt: "Which phrase expresses feeling reassured by support?", answer: "心強かったです", distractors: ["道が長かったです", "雪が降りました"] },
+    produce: { prompt: "Explain that written help made you feel relieved", modelAnswer: "駅員さんが紙に書いてくれたので、間違えずに行けると分かって、ほっとしました。" },
+    reflect: { japanese: "その経験から、何を学びましたか。", reading: "What did you learn from that experience?", note: "A significance question moves the narrative from events to perspective." },
+  }),
+  b1Lesson({
+    id: "b1-narrative-close", curriculumNodeId: "b1-module-experience-narrative", durationMinutes: 32,
+    skillIds: ["speaking", "listening", "interaction", "pragmatics"], title: "Close and invite a response", canDo: "Conclude a coherent experience with its outcome and invite a relevant listener response.",
+    input: { japanese: "結局、予定より二時間遅れて着きました。でも、その経験のおかげで、次からは早めに確認するようになりました。", reading: "In the end I arrived two hours late. But because of that experience, I now check earlier.", note: "結局 closes the event line; おかげで connects it to a lasting change without claiming the disruption itself was pleasant." },
+    notice: { japanese: "結局…　｜　その経験で…ようになりました", reading: "in the end | because of that experience, came to…", note: "A closing answers both what happened and why the story was worth telling." },
+    retrieve: { prompt: "What lasting change followed the experience?", answer: "早めに確認するようになった", distractors: ["旅行をやめた", "二時間早く着いた"] },
+    produce: { prompt: "Close a story with an outcome and lesson", modelAnswer: "結局、無事に解決しました。その経験から、大事なことは書いて確認するようになりました。" },
+    reflect: { japanese: "似たような経験はありますか。", reading: "Have you had a similar experience?", note: "Invite a connected response so the story becomes a conversation rather than a monologue." },
+  }),
+  b1Lesson({
+    id: "b1-conditional-tara", curriculumNodeId: "b1-module-conditionals-decisions", durationMinutes: 32,
+    skillIds: ["grammar", "speaking", "interaction", "vocabulary"], title: "Plan for a likely condition", canDo: "Use たら to describe what to do when or if a practical condition occurs.",
+    input: { japanese: "もし電車が止まったら、駅員さんに別のルートを聞きます。", reading: "If the train stops, I will ask station staff for another route.", note: "たら presents the condition as completed before the response. もし can highlight that it is hypothetical." },
+    notice: { japanese: "止まったら、聞きます　｜　着いたら、連絡します", reading: "if it stops, ask | when I arrive, contact", note: "Context determines whether たら means if or when; the action order stays condition first, response second." },
+    retrieve: { prompt: "How do you say ‘If I am late, I will call’?", answer: "遅れたら、電話します", distractors: ["遅れると電話しました", "遅れながら電話です"] },
+    produce: { prompt: "Give a plan if the hotel cannot find the booking", modelAnswer: "予約が見つからなかったら、確認メールを見せます。" },
+    reflect: { japanese: "その場合、まず何をしますか。", reading: "In that case, what will you do first?", note: "A decision plan needs an ordered first action, not only a list of possibilities." },
+  }),
+  b1Lesson({
+    id: "b1-conditional-nara", curriculumNodeId: "b1-module-conditionals-decisions", durationMinutes: 31,
+    skillIds: ["grammar", "listening", "interaction", "pragmatics"], title: "Respond to a stated condition", canDo: "Use なら to give advice or a decision based on information just introduced.",
+    input: { japanese: "荷物が多いんです。— それなら、駅のロッカーを使ったほうがいいですよ。", reading: "I have a lot of luggage. — In that case, you should use a station locker.", note: "なら takes the listener’s stated condition as the basis for the response." },
+    notice: { japanese: "それなら　｜　東京に行くなら", reading: "if that is the case | if you are going to Tokyo", note: "The advice should follow from the stated condition, not introduce an unrelated preference." },
+    retrieve: { prompt: "Which phrase responds to newly stated information?", answer: "それなら", distractors: ["それまで", "それほど"] },
+    produce: { prompt: "Advise an early reservation if the trip is during a holiday", modelAnswer: "連休に行くなら、早めに予約したほうがいいです。" },
+    reflect: { japanese: "何を一番優先したいですか。", reading: "What do you most want to prioritize?", note: "Clarify the person’s priority before giving advice based on one condition." },
+  }),
+  b1Lesson({
+    id: "b1-conditional-ba", curriculumNodeId: "b1-module-conditionals-decisions", durationMinutes: 31,
+    skillIds: ["grammar", "speaking", "interaction", "vocabulary"], title: "Identify a sufficient condition", canDo: "Use ば to explain what condition would make an option workable.",
+    input: { japanese: "朝早く出れば、混む前に着けます。", reading: "If we leave early in the morning, we can arrive before it becomes crowded.", note: "ば focuses on the condition under which the result becomes possible or true." },
+    notice: { japanese: "出る → 出れば　｜　安い → 安ければ　｜　静かだ → 静かなら", reading: "if leave | if inexpensive | if quiet", note: "Verb and adjective conditionals form differently; choose a whole useful pattern instead of guessing the ending." },
+    retrieve: { prompt: "How do you say ‘If it is inexpensive, we can stay two nights’?", answer: "安ければ、二泊できます", distractors: ["安いば、二泊です", "安かったらできません"] },
+    produce: { prompt: "State the condition that makes the route acceptable", modelAnswer: "乗り換えが一回だけなら、このルートで大丈夫です。" },
+    reflect: { japanese: "その条件は本当に満たせますか。", reading: "Can that condition actually be met?", note: "Verify feasibility before basing the decision on a convenient condition." },
+  }),
+  b1Lesson({
+    id: "b1-conditional-automatic", curriculumNodeId: "b1-module-conditionals-decisions", durationMinutes: 31,
+    skillIds: ["grammar", "listening", "interaction", "pragmatics"], title: "Understand predictable consequences", canDo: "Use と for a predictable result and distinguish it from a chosen next action.",
+    input: { japanese: "このボタンを押すと、ドアが開きます。駅を出ると、すぐ右に案内所があります。", reading: "When you press this button, the door opens. When you leave the station, the information desk is immediately on the right.", note: "と describes a regular consequence, system behavior, or route result. It is not the usual frame for a personal command or intention." },
+    notice: { japanese: "押すと開く　｜　曲がると見える", reading: "press and it opens | turn and it becomes visible", note: "The result is presented as dependable under the condition." },
+    retrieve: { prompt: "Which sentence describes an automatic result?", answer: "カードを入れると、画面が変わります", distractors: ["カードを入れると、休みましょう", "カードを入れたら、電話したいです"] },
+    produce: { prompt: "Explain that turning left reveals the hotel", modelAnswer: "この角を左に曲がると、ホテルが見えます。" },
+    reflect: { japanese: "どの条件なら、この方法を選びますか。", reading: "Under which condition would you choose this method?", note: "Combine predictable facts with なら or たら when the final action still requires a decision." },
+  }),
+];

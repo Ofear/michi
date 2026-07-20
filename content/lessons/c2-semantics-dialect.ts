@@ -1,0 +1,78 @@
+import { defineCommunicationLesson, type CommunicationLessonSeed } from "@/content/lessons/define-communication-lesson";
+
+const c2Lesson = (seed: Omit<CommunicationLessonSeed, "stageId">) => defineCommunicationLesson({ ...seed, stageId: "c2" });
+
+export const c2SemanticsDialectLessons = [
+  c2Lesson({
+    id: "c2-semantics-near-synonym", curriculumNodeId: "c2-module-fine-semantics", durationMinutes: 58,
+    skillIds: ["vocabulary", "grammar", "reading", "writing"], title: "Choose among consequential near-synonyms", canDo: "Compare denotation, presupposition, stance, collocation, and institutional consequence before selecting a near-synonym.",
+    input: { japanese: "『中止』は再開を前提としませんが、『中断』は一時的な停止と再開可能性を示します。", reading: "中止 does not presuppose resumption, while 中断 marks a temporary stop with possible resumption.", note: "The choice changes how readers understand future action, not merely style." },
+    notice: { japanese: "指示対象　｜　前提　｜　時間構造　｜　話者の評価　｜　制度上の効果", reading: "reference | presupposition | temporal structure | stance | institutional effect", note: "Dictionary overlap is not interchangeability." },
+    retrieve: { prompt: "Which term preserves possible resumption?", answer: "中断", distractors: ["中止", "完了"] },
+    produce: { prompt: "Distinguish postponement from cancellation", modelAnswer: "実施しないのではなく日程を改めるので、『中止』ではなく『延期』が正確です。" },
+    reflect: { japanese: "語の選択が、責任や次の行動をどう変えるか確認します。", reading: "I check how lexical choice changes responsibility and next action.", note: "Use the governing field’s current terminology in formal records." },
+  }),
+  c2Lesson({
+    id: "c2-semantics-aspect", curriculumNodeId: "c2-module-fine-semantics", durationMinutes: 58,
+    skillIds: ["grammar", "reading", "writing", "pragmatics"], title: "Resolve fine aspectual readings", canDo: "Distinguish event completion, resultant state, experience, repetition, and gradual change from context and predicate type.",
+    input: { japanese: "窓が開いている。", reading: "The window is open.", note: "With 開く, ている normally describes the resultant state; it does not mean someone is currently performing the opening motion." },
+    notice: { japanese: "動詞の種類　｜　ている　｜　てある　｜　てきた　｜　文脈上の時間", reading: "verb class | te-iru | te-aru | te-kita | discourse time", note: "Aspectual interpretation emerges from construction, predicate, and context together." },
+    retrieve: { prompt: "What does 開いている describe here?", answer: "開いた結果の状態", distractors: ["開ける動作の途中だけ", "窓が存在しない"] },
+    produce: { prompt: "Contrast a prepared state with a natural state", modelAnswer: "資料が置いてあるは誰かが準備した状態、資料が置かれているは状態を中心に述べます。" },
+    reflect: { japanese: "英語の時制名を当てる前に、日本語の事態構造を見ます。", reading: "I examine Japanese event structure before applying another language’s tense labels.", note: "Test the reading against plausible preceding and following sentences." },
+  }),
+  c2Lesson({
+    id: "c2-semantics-stance", curriculumNodeId: "c2-module-fine-semantics", durationMinutes: 57,
+    skillIds: ["vocabulary", "grammar", "interaction", "pragmatics"], title: "Calibrate micro-differences in stance", canDo: "Control how particles, adverbs, evidentials, and sentence endings alter certainty, alignment, insistence, and affect.",
+    input: { japanese: "そうなんですね。｜そうなんですか。｜そうなんですよね。", reading: "I see. | Is that so? | That is how it is, you know / we recognize, right?", note: "Small ending changes redistribute information, alignment, and expectations of shared recognition." },
+    notice: { japanese: "情報の所属　｜　共有前提　｜　確認要求　｜　感情の含み　｜　発話権", reading: "information ownership | common ground | confirmation | affect | floor", note: "Intonation and relationship can reverse a classroom gloss." },
+    retrieve: { prompt: "Which form explicitly asks for confirmation?", answer: "そうなんですか", distractors: ["そうなんですね", "そうなんですよねだけ"] },
+    produce: { prompt: "Soften a confident inference into a check", modelAnswer: "つまり、今回は見送るということなのでしょうか。" },
+    reflect: { japanese: "微妙な形式を、固定された性格評価に結びつけません。", reading: "I do not map subtle forms to fixed personality judgments.", note: "Observe how the interlocutor treats the turn." },
+  }),
+  c2Lesson({
+    id: "c2-semantics-repair", curriculumNodeId: "c2-module-fine-semantics", durationMinutes: 57,
+    skillIds: ["speaking", "writing", "interaction", "register"], title: "Repair a semantic overreach", canDo: "Identify the exact lexical or grammatical feature that made a claim too broad, categorical, or institutionally misleading and replace it.",
+    input: { japanese: "『安全が確認された』では強すぎました。正確には、『重大な問題は今回の試験では観測されなかった』です。", reading: "‘Safety was confirmed’ was too strong. Precisely: ‘No major issue was observed in this trial.’", note: "The repair replaces a global conclusion with the actual observation scope." },
+    notice: { japanese: "強すぎる述語　｜　量化　｜　時間範囲　｜　対象範囲　｜　証拠の種類", reading: "overstrong predicate | quantification | time | population | evidence type", note: "Expert flexibility includes public correction, not only first-pass precision." },
+    retrieve: { prompt: "What does the corrected claim establish?", answer: "今回の試験で重大問題を観測しなかった", distractors: ["完全な安全を証明した", "将来も問題がない"] },
+    produce: { prompt: "Repair ‘everyone benefited’ from a majority result", modelAnswer: "全員ではなく、回答者の約七割に改善が見られました。" },
+    reflect: { japanese: "誤解が広がった場所でも、訂正を見える形にします。", reading: "I make the correction visible where the misleading claim spread.", note: "Preserve the original evidence trail." },
+  }),
+  c2Lesson({
+    id: "c2-dialect-index", curriculumNodeId: "c2-module-dialect-sociolect", durationMinutes: 55,
+    skillIds: ["listening", "interaction", "register", "pragmatics"], title: "Interpret social indexing without essentializing", canDo: "Treat a linguistic feature as one contextual cue to stance, affiliation, performance, or identity rather than a deterministic speaker label.",
+    input: { japanese: "この言い方は地域性を示すことがありますが、親しさの演出や引用として使われる場合もあります。", reading: "This form can index region, but it may also perform intimacy or appear as quotation.", note: "The same feature can be locally enregistered and strategically used beyond birthplace." },
+    notice: { japanese: "形式　｜　場面　｜　相手　｜　話者のレパートリー　｜　聞き手の解釈", reading: "form | setting | addressee | repertoire | listener interpretation", note: "No single form proves origin, class, age, gender, or character." },
+    retrieve: { prompt: "What can the form do besides mark region?", answer: "親しさの演出や引用", distractors: ["出生地を必ず証明する", "意味を持たない"] },
+    produce: { prompt: "Describe a feature as a cue, not an identity fact", modelAnswer: "この形は若者ことばとして聞かれることがありますが、この話者がその集団に属する証拠とは限りません。" },
+    reflect: { japanese: "言語特徴から人物の価値や能力を推定しません。", reading: "I do not infer a person’s worth or competence from a feature.", note: "Center self-identification and local interaction." },
+  }),
+  c2Lesson({
+    id: "c2-dialect-accommodation", curriculumNodeId: "c2-module-dialect-sociolect", durationMinutes: 55,
+    skillIds: ["listening", "speaking", "interaction", "register"], title: "Accommodate without mimicry", canDo: "Adjust speed, lexical choice, repair, and formality for mutual understanding without performing an identity that is not yours.",
+    input: { japanese: "分からない表現は標準語に直してもらうのではなく、意味を言い換えて確認します。", reading: "For an unfamiliar expression, I confirm the meaning by paraphrase rather than requiring the speaker to switch to standard Japanese.", note: "Accommodation distributes repair work and respects the speaker’s repertoire." },
+    notice: { japanese: "理解可能性　｜　相手の選択　｜　自分の発音　｜　権力差　｜　修復負担", reading: "intelligibility | their choice | your pronunciation | power | repair burden", note: "Convergence can be respectful, mocking, coercive, or unnecessary depending on context." },
+    retrieve: { prompt: "What is confirmed?", answer: "表現の意味", distractors: ["話者の出身地", "標準語への服従"] },
+    produce: { prompt: "Confirm a local term by consequence", modelAnswer: "今の言葉は、今日はここに来なくてもよいという意味ですか。" },
+    reflect: { japanese: "似せることより、双方が参加できる会話を作ります。", reading: "I build mutual participation rather than imitate surface identity cues.", note: "Follow the other speaker’s lead on code and register." },
+  }),
+  c2Lesson({
+    id: "c2-dialect-power", curriculumNodeId: "c2-module-dialect-sociolect", durationMinutes: 55,
+    skillIds: ["listening", "reading", "interaction", "pragmatics"], title: "Analyze standard-language power", canDo: "Explain how institutional norms advantage some repertoires and distinguish access support from deficit framing.",
+    input: { japanese: "『分かりやすい日本語』の基準は中立ではなく、誰の話し方を標準とするかという制度上の選択を含みます。", reading: "A criterion of ‘clear Japanese’ is not neutral; it includes an institutional choice about whose speech counts as standard.", note: "The analysis separates communicative access goals from the power embedded in their implementation." },
+    notice: { japanese: "基準を作る人　｜　評価される場　｜　利益と負担　｜　代替アクセス", reading: "standard setters | evaluation site | benefit and burden | alternate access", note: "Critiquing standards does not remove the need for shared-access practices." },
+    retrieve: { prompt: "Why is the standard not neutral?", answer: "特定の話し方を制度的に基準にするから", distractors: ["日本語に文法がないから", "理解可能性が不要だから"] },
+    produce: { prompt: "Distinguish an access requirement from speaker deficiency", modelAnswer: "公式説明では共通形式が必要ですが、異なる方言を話す人の能力不足を意味しません。" },
+    reflect: { japanese: "アクセスを広げる設計と、同化を強いる設計を区別します。", reading: "I distinguish access-expanding design from forced assimilation.", note: "Include affected speakers in policy design." },
+  }),
+  c2Lesson({
+    id: "c2-dialect-update", curriculumNodeId: "c2-module-dialect-sociolect", durationMinutes: 55,
+    skillIds: ["listening", "reading", "interaction", "vocabulary"], title: "Update a sociolinguistic interpretation", canDo: "Revise an interpretation when style-shifting, audience design, migration, media, or speaker explanation provides better evidence.",
+    input: { japanese: "最初は世代差だと思いましたが、同じ人が場面によって使い分けているため、役割に応じたスタイル選択と考え直しました。", reading: "I first thought it was generational, but the same person shifts by setting, so I now interpret it as role-based style choice.", note: "Within-speaker variation changes the explanatory model." },
+    notice: { japanese: "初期仮説　｜　反例　｜　話者内変化　｜　新しい説明　｜　未確定部分", reading: "initial hypothesis | counterexample | within-speaker shift | revision | unknowns", note: "Advanced interpretation remains revisable rather than accumulating stereotypes." },
+    retrieve: { prompt: "What evidence changed the interpretation?", answer: "同じ人が場面で使い分ける", distractors: ["世代が存在する", "話者が一つの形だけ使う"] },
+    produce: { prompt: "Revise a regional explanation after observing style shift", modelAnswer: "地域固有だと思いましたが、放送では使わず親しい会話だけなので、場面による選択も関係しています。" },
+    reflect: { japanese: "説明を更新した事実も、透明に共有します。", reading: "I make the revision itself transparent.", note: "Do not preserve a confident old explanation for face." },
+  }),
+];

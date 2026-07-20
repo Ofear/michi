@@ -12,3 +12,8 @@ export async function ensureLearnerProfile(identityKey: string, curriculumVersio
   return (await db.select().from(learnerProfiles).where(eq(learnerProfiles.identityKey, normalizedIdentity)).limit(1))[0];
 }
 
+export async function getLearnerProfile(identityKey: string) {
+  const normalizedIdentity = identityKey.toLowerCase();
+  return (await getDb().select().from(learnerProfiles).where(eq(learnerProfiles.identityKey, normalizedIdentity)).limit(1))[0] ?? null;
+}
+

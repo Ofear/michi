@@ -37,6 +37,8 @@ export const curriculumEdgeTypes = [
   "skips-if-mastered",
 ] as const;
 
+export const lessonBearingNodeTypes = ["lesson", "exercise", "checkpoint", "remediation"] as const;
+
 export const stageIds = ["a0", "a1", "a2", "b1", "b2", "c1", "c2"] as const;
 
 export const curriculumNodeSchema = z.object({
@@ -98,8 +100,23 @@ export type CurriculumValidationIssue = {
     | "missing-stage-scenario"
     | "missing-stage-assessment"
     | "invalid-path-node"
-    | "invalid-migration-target";
+    | "invalid-migration-target"
+    | "duplicate-lesson"
+    | "invalid-lesson-node"
+    | "lesson-stage-mismatch"
+    | "duplicate-lesson-step"
+    | "missing-lesson-content"
+    | "insufficient-lesson-content"
+    | "missing-lesson-localization"
+    | "incomplete-lesson-localization"
+    | "missing-assessment-localization"
+    | "incomplete-assessment-localization"
+    | "unreviewed-lesson-content"
+    | "missing-scenario-content"
+    | "insufficient-scenario-content"
+    | "unreviewed-scenario-content"
+    | "missing-assessment-content"
+    | "unreviewed-assessment-content";
   message: string;
   entityId?: string;
 };
-

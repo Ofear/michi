@@ -1,0 +1,78 @@
+import { defineCommunicationLesson, type CommunicationLessonSeed } from "@/content/lessons/define-communication-lesson";
+
+const c1Lesson = (seed: Omit<CommunicationLessonSeed, "stageId">) => defineCommunicationLesson({ ...seed, stageId: "c1" });
+
+export const c1ImplicitRhetoricLessons = [
+  c1Lesson({
+    id: "c1-implicit-hesitation", curriculumNodeId: "c1-module-implicit-meaning", durationMinutes: 48,
+    skillIds: ["listening", "interaction", "pragmatics", "register"], title: "Interpret consequential hesitation", canDo: "Use timing, formulation, role, and consequences to distinguish processing delay from a material reservation.",
+    input: { japanese: "方向性は理解できます。ただ、現場への説明については……もう少し検討が必要かもしれません。", reading: "I understand the direction. However, regarding the explanation to the field… it may need a little more consideration.", note: "The hesitation occurs at implementation accountability and introduces a specific reservation, not a general refusal." },
+    notice: { japanese: "ためらう位置　｜　言い直し　｜　役割　｜　決定への影響", reading: "hesitation point | reformulation | role | decision impact", note: "Silence alone is not a universal code; interpret it with the surrounding action." },
+    retrieve: { prompt: "What needs more consideration?", answer: "現場への説明", distractors: ["方向性の理解", "会議の開始時刻"] },
+    produce: { prompt: "Check whether the concern is implementation or policy", modelAnswer: "ご懸念は方針そのものではなく、現場への導入方法という理解で合っていますか。" },
+    reflect: { japanese: "推測を結論にせず、相手が修正できる形で確認します。", reading: "I frame my inference so the other person can correct it.", note: "High-level listening preserves the speaker’s control over unstated meaning." },
+  }),
+  c1Lesson({
+    id: "c1-implicit-omission", curriculumNodeId: "c1-module-implicit-meaning", durationMinutes: 48,
+    skillIds: ["listening", "reading", "interaction", "pragmatics"], title: "Recover meaning from strategic omission", canDo: "Identify an omitted actor, criterion, or consequence and test whether the omission changes responsibility.",
+    input: { japanese: "最終的に、そのような判断になりました。", reading: "Ultimately, that was the decision.", note: "The passive outcome leaves the decision maker and governing criterion unstated." },
+    notice: { japanese: "誰が　｜　何を基準に　｜　誰に影響　｜　異論の扱い", reading: "who | by what criteria | impact on whom | treatment of dissent", note: "Omission may be efficient, tactful, assumed, or responsibility-obscuring; context decides." },
+    retrieve: { prompt: "What is not specified?", answer: "判断者と判断基準", distractors: ["判断があったこと", "最終的という時点"] },
+    produce: { prompt: "Ask who authorized a scope change", modelAnswer: "範囲変更は、どなたがどの基準で決定されたのでしょうか。" },
+    reflect: { japanese: "必要な責任情報だけを、関係を壊さず確認します。", reading: "I clarify only the responsibility information the task requires.", note: "Do not turn every ellipsis into an accusation." },
+  }),
+  c1Lesson({
+    id: "c1-implicit-indirect-disagreement", curriculumNodeId: "c1-module-implicit-meaning", durationMinutes: 47,
+    skillIds: ["listening", "speaking", "interaction", "register"], title: "Align around indirect disagreement", canDo: "Recognize a qualified objection and make its decision consequence discussable without forcing bluntness.",
+    input: { japanese: "理論上は可能だと思いますが、今の体制で安定運用できるかは別の問題ではないでしょうか。", reading: "It may be theoretically possible, but whether current staffing can operate it reliably is a separate question.", note: "The speaker accepts technical possibility while disputing operational readiness." },
+    notice: { japanese: "認めた点　＋　切り分け　＋　実質的な異論", reading: "concession + distinction + substantive objection", note: "Responding only to the concession misrepresents the position." },
+    retrieve: { prompt: "What is being challenged?", answer: "現在の体制での安定運用", distractors: ["理論上の可能性", "問題が二つあること"] },
+    produce: { prompt: "Surface the practical consequence of the reservation", modelAnswer: "技術的には可能でも、現体制では開始すべきでないというご意見でしょうか。" },
+    reflect: { japanese: "相手の異論を強めすぎず、判断に必要な形にします。", reading: "I make the objection decision-relevant without overstating it.", note: "Invite correction before recording the position." },
+  }),
+  c1Lesson({
+    id: "c1-implicit-alignment", curriculumNodeId: "c1-module-implicit-meaning", durationMinutes: 47,
+    skillIds: ["listening", "speaking", "interaction", "pragmatics"], title: "Check alignment beneath agreement", canDo: "Distinguish agreement on direction, criteria, timing, and commitment when surface responses sound positive.",
+    input: { japanese: "方向性としては賛成です。具体的な参加については、社内確認後にお返事します。", reading: "I support the direction. Regarding concrete participation, I will respond after internal confirmation.", note: "Support for direction is not a commitment to participate." },
+    notice: { japanese: "方向への賛同　｜　案への同意　｜　実行の約束　｜　条件付き参加", reading: "directional support | proposal agreement | execution commitment | conditional participation", note: "Record the narrowest commitment actually made." },
+    retrieve: { prompt: "What remains undecided?", answer: "具体的に参加するか", distractors: ["方向性への賛同", "社内確認が必要なこと"] },
+    produce: { prompt: "Confirm directional support without claiming commitment", modelAnswer: "方向性にはご賛同ですが、参加の可否は社内確認後という理解です。" },
+    reflect: { japanese: "前向きな返答を、都合よく承認に変えません。", reading: "I do not convert a positive response into approval for convenience.", note: "Precise alignment protects relationships and decisions." },
+  }),
+  c1Lesson({
+    id: "c1-rhetoric-architecture", curriculumNodeId: "c1-module-rhetoric", durationMinutes: 50,
+    skillIds: ["reading", "writing", "speaking", "grammar"], title: "Map a complex argument architecture", canDo: "Trace nested claims, warrants, concessions, and conclusions across a long-form argument.",
+    input: { japanese: "筆者は効率化を主張する一方、その前提となる公平性を別の節で検討し、最終的に条件付きの制度変更を提案している。", reading: "The author argues for efficiency, examines its fairness premise elsewhere, and ultimately proposes conditional reform.", note: "The conclusion depends on a warrant tested outside the paragraph containing the main claim." },
+    notice: { japanese: "中心主張　｜　根拠　｜　暗黙の前提　｜　譲歩　｜　条件付き結論", reading: "main claim | evidence | implicit warrant | concession | conditional conclusion", note: "Paragraph order and logical dependency are not always identical." },
+    retrieve: { prompt: "What conditions the final proposal?", answer: "効率化の前提となる公平性", distractors: ["段落の長さ", "制度変更が無条件であること"] },
+    produce: { prompt: "Summarize an argument whose conclusion depends on a fairness premise", modelAnswer: "筆者は効率化を支持しますが、公平性が確保される場合に限って制度変更を認めています。" },
+    reflect: { japanese: "結論だけでなく、結論を成立させる前提を示します。", reading: "I state not only the conclusion but the premise that licenses it.", note: "This enables informed challenge." },
+  }),
+  c1Lesson({
+    id: "c1-rhetoric-audience", curriculumNodeId: "c1-module-rhetoric", durationMinutes: 50,
+    skillIds: ["reading", "writing", "speaking", "register"], title: "Adapt argument to an expert audience", canDo: "Select definitions, evidence density, objections, and register for readers with different expertise and stakes.",
+    input: { japanese: "専門家向けには推定方法と限界を示し、意思決定者向けには結果が選択肢に与える影響を先に述べます。", reading: "For experts, show estimation methods and limits; for decision makers, lead with how results affect options.", note: "The evidence stays the same while ordering and explanatory depth change by audience task." },
+    notice: { japanese: "読者の知識　｜　読者の判断　｜　必要な再現性　｜　用語の定義", reading: "reader knowledge | reader decision | required reproducibility | term definitions", note: "Audience adaptation must not selectively hide material uncertainty." },
+    retrieve: { prompt: "What should decision makers see first?", answer: "結果が選択肢に与える影響", distractors: ["すべての計算式", "専門用語の歴史"] },
+    produce: { prompt: "Reframe a technical finding for a policy reader", modelAnswer: "推定値には幅がありますが、どの想定でも現行案の費用上限を超えます。" },
+    reflect: { japanese: "簡潔化しても、判断を変える限界は残します。", reading: "Even when simplifying, I retain limitations that could change the decision.", note: "Clarity is not omission of inconvenient evidence." },
+  }),
+  c1Lesson({
+    id: "c1-rhetoric-counterargument", curriculumNodeId: "c1-module-rhetoric", durationMinutes: 50,
+    skillIds: ["reading", "writing", "interaction", "pragmatics"], title: "Integrate the strongest counterargument", canDo: "Represent a serious opposing case fairly, identify its valid scope, and show why the conclusion still follows or must change.",
+    input: { japanese: "短期費用が増えるという反論は妥当です。ただし、比較期間を五年に延ばすと維持費の差が初期費用を上回ります。", reading: "The objection that short-term cost rises is valid. Over five years, however, maintenance savings exceed that initial cost.", note: "The response grants the objection within its timeframe and changes the comparison horizon explicitly." },
+    notice: { japanese: "相手の最強の根拠　｜　妥当な範囲　｜　追加証拠　｜　結論への影響", reading: "strongest opposing evidence | valid scope | added evidence | impact on conclusion", note: "A weakened substitute for the opposing view is not analysis." },
+    retrieve: { prompt: "When is the objection valid?", answer: "短期の費用を比較する場合", distractors: ["五年の維持費を含む場合", "費用を全く見ない場合"] },
+    produce: { prompt: "Grant an access concern and narrow your recommendation", modelAnswer: "利用しにくい人がいるという指摘は重要です。そのため、全面移行ではなく代替手段を残した段階導入を提案します。" },
+    reflect: { japanese: "反論によって自分の結論が変わるなら、明示的に更新します。", reading: "If the counterargument changes my conclusion, I update it explicitly.", note: "Intellectual honesty is part of persuasive competence." },
+  }),
+  c1Lesson({
+    id: "c1-rhetoric-reframe", curriculumNodeId: "c1-module-rhetoric", durationMinutes: 50,
+    skillIds: ["speaking", "writing", "interaction", "pragmatics"], title: "Reframe a polarized question", canDo: "Expose a false binary, preserve the underlying concern, and propose criteria that enable a more useful decision.",
+    input: { japanese: "『続けるかやめるか』だけではなく、誰にどの機能を、どの条件で残すかという問題として考えられます。", reading: "Rather than only ‘continue or stop,’ we can ask which functions remain for whom and under what conditions.", note: "The reframe preserves the resource concern while expanding the option space." },
+    notice: { japanese: "元の二択　｜　背後の利害　｜　分解できる条件　｜　新しい選択肢", reading: "original binary | underlying interest | separable conditions | new options", note: "Reframing must not evade a real yes-or-no decision when one is required." },
+    retrieve: { prompt: "What new dimensions are introduced?", answer: "対象・機能・条件", distractors: ["賛成か反対だけ", "発言者の性格"] },
+    produce: { prompt: "Reframe ‘remote or office’ around task needs", modelAnswer: "全員を一方に統一するのではなく、どの業務に対面が必要かという基準で決められます。" },
+    reflect: { japanese: "言い換えが、元の懸念を消していないか確認します。", reading: "I check that the reframe has not erased the original concern.", note: "Invite stakeholders to correct the criteria." },
+  }),
+];

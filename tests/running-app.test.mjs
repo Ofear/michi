@@ -30,6 +30,14 @@ test("running Cloudflare app serves learner, auth, security, and voice fallback 
   assert.match(page.headers.get("x-correlation-id") ?? "", /^[0-9a-f-]{36}$/);
   assert.match(await page.text(), /Michi|Japanese for real life/);
 
+  const learner = await fetch(`${origin}/api/learner`, {
+    headers: { "accept-language": "ja-JP" },
+    redirect: "manual",
+  });
+  assert.equal(learner.status, 401);
+  const learnerError = await learner.json();
+  assert.equal(learnerError.code, "AUTHENTICATION_REQUIRED");
+
   const learningEvent = await fetch(`${origin}/api/learning-events`, {
     method: "POST",
     headers: { "content-type": "application/json", "accept-language": "he-IL" },
@@ -52,6 +60,10 @@ test("running Cloudflare app serves learner, auth, security, and voice fallback 
   const studio = await fetch(`${origin}/studio`, { redirect: "manual" });
   assert.ok([302, 303, 307, 308].includes(studio.status));
   assert.match(studio.headers.get("location") ?? "", /signin-with-chatgpt/);
+
+  const assessments = await fetch(`${origin}/assessments`, { redirect: "manual" });
+  assert.ok([302, 303, 307, 308].includes(assessments.status));
+  assert.match(assessments.headers.get("location") ?? "", /signin-with-chatgpt/);
 });
 
 async function waitForServer(child, getOutput) {

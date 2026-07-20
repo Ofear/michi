@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { japanInteractionReadyAssessment } from "@/content/assessments";
+import { a0StageAssessment, a1StageAssessment, a2StageAssessment, japanInteractionReadyAssessment } from "@/content/assessments";
 import { decideAssessment } from "@/lib/assessment/decision";
 import { deriveMasterySummary } from "@/lib/learning/mastery";
 
@@ -27,5 +27,43 @@ describe("Japan Interaction Ready decision", () => {
     const taskScores = Object.fromEntries(japanInteractionReadyAssessment.tasks.map((task) => [task.id, Object.fromEntries(dimensions.map((dimension) => [dimension, 0.82]))]));
     expect(decideAssessment(japanInteractionReadyAssessment, { reviewerIdentity: "reviewer@example.test", reviewedAt: "2026-07-19T00:00:00.000Z", taskScores }).status).toBe("pass");
   });
-});
 
+  it("applies the same human evidence floor to the A0 stage decision", () => {
+    const taskScores = Object.fromEntries(a0StageAssessment.tasks.map((task) => [
+      task.id,
+      Object.fromEntries(a0StageAssessment.rubricDimensions.map((dimension) => [dimension, 0.75])),
+    ]));
+    expect(decideAssessment(a0StageAssessment, { taskScores }).status).toBe("awaiting-human-review");
+    expect(decideAssessment(a0StageAssessment, {
+      reviewerIdentity: "reviewer@example.test",
+      reviewedAt: "2026-07-19T00:00:00.000Z",
+      taskScores,
+    }).status).toBe("pass");
+  });
+
+  it("applies the human evidence floor to the A1 stage decision", () => {
+    const taskScores = Object.fromEntries(a1StageAssessment.tasks.map((task) => [
+      task.id,
+      Object.fromEntries(a1StageAssessment.rubricDimensions.map((dimension) => [dimension, 0.76])),
+    ]));
+    expect(decideAssessment(a1StageAssessment, { taskScores }).status).toBe("awaiting-human-review");
+    expect(decideAssessment(a1StageAssessment, {
+      reviewerIdentity: "reviewer@example.test",
+      reviewedAt: "2026-07-19T00:00:00.000Z",
+      taskScores,
+    }).status).toBe("pass");
+  });
+
+  it("applies the human evidence floor to the A2 stage decision", () => {
+    const taskScores = Object.fromEntries(a2StageAssessment.tasks.map((task) => [
+      task.id,
+      Object.fromEntries(a2StageAssessment.rubricDimensions.map((dimension) => [dimension, 0.78])),
+    ]));
+    expect(decideAssessment(a2StageAssessment, { taskScores }).status).toBe("awaiting-human-review");
+    expect(decideAssessment(a2StageAssessment, {
+      reviewerIdentity: "reviewer@example.test",
+      reviewedAt: "2026-07-19T00:00:00.000Z",
+      taskScores,
+    }).status).toBe("pass");
+  });
+});

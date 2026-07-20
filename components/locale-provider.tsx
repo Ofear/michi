@@ -25,9 +25,13 @@ function createI18n(locale: LocaleId) {
   return instance;
 }
 
-export function LocaleProvider({ children }: { children: ReactNode }) {
-  const [i18n] = useState(() => createI18n(productConfig.defaultLocale));
-  const locale = useSyncExternalStore(subscribeToLocale, getLocaleSnapshot, getServerLocaleSnapshot);
+export function LocaleProvider({ children, initialLocale = productConfig.defaultLocale }: { children: ReactNode; initialLocale?: LocaleId }) {
+  const [i18n] = useState(() => createI18n(initialLocale));
+  const locale = useSyncExternalStore(
+    subscribeToLocale,
+    () => getLocaleSnapshot(initialLocale),
+    () => initialLocale,
+  );
   const setLocale = useCallback((nextLocale: LocaleId) => {
     window.localStorage.setItem(preferenceKey, nextLocale);
     window.dispatchEvent(new Event(localeChangeEvent));
@@ -59,15 +63,11 @@ function subscribeToLocale(onStoreChange: () => void) {
   };
 }
 
-function getLocaleSnapshot(): LocaleId {
+function getLocaleSnapshot(fallbackLocale: LocaleId): LocaleId {
   const stored = window.localStorage.getItem(preferenceKey) as LocaleId | null;
   return productConfig.locales.some((candidate) => candidate.id === stored)
     ? (stored as LocaleId)
-    : productConfig.defaultLocale;
-}
-
-function getServerLocaleSnapshot(): LocaleId {
-  return productConfig.defaultLocale;
+    : fallbackLocale;
 }
 
 const LocaleContext = createContext<{

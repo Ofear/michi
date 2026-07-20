@@ -15,7 +15,8 @@
     "test:e2e": "node --test tests/running-app.test.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local --persist-to .wrangler/state"
   },
   "dependencies": {
     "@base-ui/react": "1.6.0",
@@ -51,7 +52,7 @@
     "drizzle-kit": "0.31.10",
     "eslint": "9.39.4",
     "eslint-config-next": "16.2.6",
-    "fake-indexeddb": "^6.2.5",
+    "fake-indexeddb": "6.2.5",
     "jsdom": "29.1.1",
     "react-server-dom-webpack": "19.2.6",
     "tailwindcss": "4.3.3",

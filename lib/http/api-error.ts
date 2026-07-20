@@ -63,7 +63,7 @@ export function apiError(
   details: Record<string, unknown> = {},
 ) {
   const locale = resolveRequestLocale(request.headers.get("accept-language"));
-  return NextResponse.json({ code, error: errorMessages[locale][message], ...details }, { status });
+  return NextResponse.json({ code, kind: message, error: errorMessages[locale][message], ...details }, { status });
 }
 
 export function resolveRequestLocale(acceptLanguage: string | null): LocaleId {

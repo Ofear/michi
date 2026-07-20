@@ -1,0 +1,78 @@
+import { defineCommunicationLesson, type CommunicationLessonSeed } from "@/content/lessons/define-communication-lesson";
+
+const b1Lesson = (seed: Omit<CommunicationLessonSeed, "stageId">) => defineCommunicationLesson({ ...seed, stageId: "b1" });
+
+export const b1WorkNewsLessons = [
+  b1Lesson({
+    id: "b1-work-progress", curriculumNodeId: "b1-module-workplace-basics", durationMinutes: 35,
+    skillIds: ["listening", "speaking", "interaction", "register"], title: "Give a concise progress report", canDo: "Report completed work, current work, next action, and one blocker in an everyday workplace exchange.",
+    input: { japanese: "資料の確認は終わりました。今は修正中で、午後三時までに共有する予定です。ただ、一点確認したいことがあります。", reading: "I finished checking the materials. I am revising them now and plan to share by three. However, I need to confirm one point.", note: "The report separates done, in progress, expected delivery, and a blocker." },
+    notice: { japanese: "完了　→　進行中　→　予定　→　確認事項", reading: "complete → in progress → planned → question/blocker", note: "Lead with status before background so the listener can assess risk quickly." },
+    retrieve: { prompt: "What is the planned delivery time?", answer: "午後三時まで", distractors: ["もう共有した", "確認後一週間"] },
+    produce: { prompt: "Report a completed draft, current review, and tomorrow deadline", modelAnswer: "下書きは終わりました。今は内容を確認していて、明日の午前中までに提出する予定です。" },
+    reflect: { japanese: "遅れる可能性はありますか。", reading: "Is there a possibility of delay?", note: "Surface uncertainty early enough for the team to respond." },
+  }),
+  b1Lesson({
+    id: "b1-work-priority", curriculumNodeId: "b1-module-workplace-basics", durationMinutes: 35,
+    skillIds: ["listening", "speaking", "interaction", "pragmatics"], title: "Clarify priority and definition of done", canDo: "Ask which task has priority and what output is required before beginning work.",
+    input: { japanese: "AとBの両方がありますが、どちらを先に進めればいいですか。また、今日中に必要なのは完成版ですか、下書きですか。", reading: "There are both A and B; which should I do first? Also, is the required output today a final version or a draft?", note: "Clarify order and completion standard rather than assuming both tasks share the same urgency." },
+    notice: { japanese: "優先順位　｜　期限　｜　完成条件", reading: "priority | deadline | completion condition", note: "These three details prevent avoidable rework." },
+    retrieve: { prompt: "Which question clarifies the required output?", answer: "完成版ですか、下書きですか", distractors: ["Aはどこですか", "何人で食べますか"] },
+    produce: { prompt: "Ask whether accuracy or speed is more important today", modelAnswer: "今日は、正確さと速さのどちらを優先すればいいですか。" },
+    reflect: { japanese: "理解した内容を確認してもよろしいですか。", reading: "May I confirm what I understood?", note: "A short repeat-back is useful when priorities changed during the conversation." },
+  }),
+  b1Lesson({
+    id: "b1-work-handoff", curriculumNodeId: "b1-module-workplace-basics", durationMinutes: 35,
+    skillIds: ["listening", "speaking", "interaction", "writing"], title: "Hand off work with context", canDo: "Transfer a task by stating current state, location, unresolved point, and next owner action.",
+    input: { japanese: "最新版は共有フォルダにあります。数字は確認済みですが、二ページ目の説明はまだです。そこからお願いできますか。", reading: "The latest version is in the shared folder. The figures are checked, but the explanation on page two is not. Could you take it from there?", note: "A useful handoff distinguishes verified work from remaining work and identifies the correct artifact." },
+    notice: { japanese: "最新版　｜　確認済み　｜　未対応　｜　次の担当", reading: "latest version | verified | not handled | next owner", note: "Do not make the recipient infer which version or step to continue." },
+    retrieve: { prompt: "What remains unresolved?", answer: "二ページ目の説明", distractors: ["数字", "共有フォルダ"] },
+    produce: { prompt: "Hand off a customer reply awaiting one approval", modelAnswer: "返信の下書きは作成済みです。承認だけまだなので、確認して送っていただけますか。" },
+    reflect: { japanese: "完了したら、どこで知らせればいいですか。", reading: "Where should I report when it is complete?", note: "Confirm the completion channel so work does not disappear after handoff." },
+  }),
+  b1Lesson({
+    id: "b1-work-meeting", curriculumNodeId: "b1-module-workplace-basics", durationMinutes: 35,
+    skillIds: ["listening", "speaking", "interaction", "register"], title: "Contribute in a short meeting", canDo: "Enter the floor, add one relevant point, ask for a decision, and confirm ownership.",
+    input: { japanese: "一点よろしいですか。利用者への案内も同時に準備する必要があると思います。今日は方針だけ決めませんか。", reading: "May I add one point? I think we also need to prepare user guidance. Could we decide only the direction today?", note: "The turn signals entry, adds a scoped point, and proposes a realistic decision." },
+    notice: { japanese: "一点よろしいですか　｜　関連して　｜　今日決めたいのは…", reading: "may I add one point | related to that | what we need to decide today is…", note: "Tie the contribution to the agenda and state the decision needed." },
+    retrieve: { prompt: "Which phrase asks to enter the floor?", answer: "一点よろしいですか", distractors: ["もう終わりました", "それは絶対です"] },
+    produce: { prompt: "Add a risk and ask who owns the follow-up", modelAnswer: "一点よろしいですか。日程が短いのが心配です。確認は誰が担当しますか。" },
+    reflect: { japanese: "では、私が案内を作り、田中さんが日程を確認するということでよろしいですか。", reading: "Then I will prepare the guidance and Tanaka will confirm the schedule, correct?", note: "Close by mapping actions to owners." },
+  }),
+  b1Lesson({
+    id: "b1-news-main-point", curriculumNodeId: "b1-module-news-media", durationMinutes: 35,
+    skillIds: ["listening", "reading", "speaking", "kanji"], title: "Find the main point of accessible news", canDo: "Identify what happened, where, when, and who is affected in an accessible news item.",
+    input: { japanese: "市は来月から、駅前のバス路線を変更すると発表しました。利用者は新しい時刻表を確認する必要があります。", reading: "The city announced that it will change bus routes near the station next month. Users need to check the new timetable.", note: "The core is the actor, announced change, start time, location, and action for affected users." },
+    notice: { japanese: "誰が　｜　何を　｜　いつから　｜　誰に影響", reading: "who | what | from when | who is affected", note: "Details such as quotes and history come after the actionable main point." },
+    retrieve: { prompt: "What must users do?", answer: "新しい時刻表を確認する", distractors: ["市に電話する", "来月までバスに乗らない"] },
+    produce: { prompt: "Summarize the item in two plain sentences", modelAnswer: "市は来月、駅前のバス路線を変えます。利用する人は新しい時刻表を確認する必要があります。" },
+    reflect: { japanese: "この情報は、どの地域の利用者に関係しますか。", reading: "Users in which area does this information concern?", note: "Check geographic scope before assuming the item applies to your trip." },
+  }),
+  b1Lesson({
+    id: "b1-news-source", curriculumNodeId: "b1-module-news-media", durationMinutes: 35,
+    skillIds: ["listening", "reading", "speaking", "pragmatics"], title: "Track source and certainty", canDo: "Distinguish an official announcement, reported statement, forecast, and the speaker’s inference.",
+    input: { japanese: "気象庁によると、明日は大雨になる見込みです。鉄道会社は、運休の可能性があると発表しました。", reading: "According to the meteorological agency, heavy rain is expected tomorrow. The railway announced that cancellations are possible.", note: "によると names the source; 見込み and 可能性 express forecast and possibility rather than certainty." },
+    notice: { japanese: "〜によると　｜　〜と発表しました　｜　見込みです　｜　可能性があります", reading: "according to | announced that | expected | possible", note: "Keep the source and degree of certainty when summarizing." },
+    retrieve: { prompt: "Is service cancellation certain?", answer: "いいえ、可能性があると発表された", distractors: ["はい、必ず運休する", "情報がまったくない"] },
+    produce: { prompt: "Report a forecast without overstating certainty", modelAnswer: "気象庁によると、午後から雪になる可能性があるそうです。" },
+    reflect: { japanese: "最新の公式情報はどこで確認できますか。", reading: "Where can I check the latest official information?", note: "Use current primary information for decisions about safety, schedules, or law." },
+  }),
+  b1Lesson({
+    id: "b1-news-contrast", curriculumNodeId: "b1-module-news-media", durationMinutes: 35,
+    skillIds: ["listening", "reading", "speaking", "vocabulary"], title: "Track contrast and consequence", canDo: "Explain how a news item contrasts two conditions and what consequence follows.",
+    input: { japanese: "観光客は増えていますが、地域のバス運転手は減っています。そのため、一部の路線では本数が少なくなりました。", reading: "Tourists are increasing, but local bus drivers are decreasing. Therefore, some routes now run less frequently.", note: "が marks the contrast; そのため connects both conditions to the service consequence." },
+    notice: { japanese: "増える一方で減る　｜　そのため　｜　影響として", reading: "increase while decrease | therefore | as an effect", note: "Do not reverse which trend causes which operational pressure." },
+    retrieve: { prompt: "What service consequence is reported?", answer: "一部の路線で本数が少なくなった", distractors: ["観光客が減った", "運転手が増えた"] },
+    produce: { prompt: "Summarize the contrast and result", modelAnswer: "利用者は増えていますが、スタッフは減っています。そのため、待ち時間が長くなっています。" },
+    reflect: { japanese: "原因は一つだけだと書いてありますか。", reading: "Does it say there is only one cause?", note: "A short item may describe association or one contributing factor rather than a complete causal account." },
+  }),
+  b1Lesson({
+    id: "b1-news-summary-view", curriculumNodeId: "b1-module-news-media", durationMinutes: 35,
+    skillIds: ["listening", "reading", "speaking", "interaction"], title: "Summarize before giving a view", canDo: "Give a neutral short summary and then clearly mark a personal reaction or question.",
+    input: { japanese: "記事では、市が夜のバスを増やす計画だと伝えています。私としては便利になると思いますが、費用についても知りたいです。", reading: "The article says the city plans to add night buses. I think that will be convenient, but I also want to know about the cost.", note: "記事では keeps the source summary separate from 私としては, which marks the speaker’s response." },
+    notice: { japanese: "記事の内容　→　私の考え　→　残っている質問", reading: "article content → my view → open question", note: "Do not insert a personal opinion into the reported facts without marking the shift." },
+    retrieve: { prompt: "Which phrase marks the personal view?", answer: "私としては", distractors: ["記事では", "市によると"] },
+    produce: { prompt: "Summarize a route change and add one open question", modelAnswer: "ニュースでは、来月から路線が変わるそうです。便利になると思いますが、最終バスの時間を知りたいです。" },
+    reflect: { japanese: "その意見は記事に書いてありますか。それとも自分の考えですか。", reading: "Is that view in the article, or is it your own?", note: "Clarify attribution when discussing a source with another person." },
+  }),
+];

@@ -1,0 +1,78 @@
+import { defineCommunicationLesson, type CommunicationLessonSeed } from "@/content/lessons/define-communication-lesson";
+
+const c1Lesson = (seed: Omit<CommunicationLessonSeed, "stageId">) => defineCommunicationLesson({ ...seed, stageId: "c1" });
+
+export const c1NegotiationPresentationLessons = [
+  c1Lesson({
+    id: "c1-negotiation-interests", curriculumNodeId: "c1-module-negotiation", durationMinutes: 53,
+    skillIds: ["listening", "speaking", "interaction", "pragmatics"], title: "Surface interests behind positions", canDo: "Distinguish stated demands from operational, relational, and risk interests in a high-stakes negotiation.",
+    input: { japanese: "期限を変えられないという点は承知しました。その日付が必要なのは、規制対応のためですか、それとも顧客への約束でしょうか。", reading: "I understand the date cannot move. Is it required for regulatory compliance or a customer commitment?", note: "The question accepts the position provisionally while investigating the interest that determines alternatives." },
+    notice: { japanese: "立場　｜　守るべき利害　｜　制約　｜　代替手段", reading: "position | protected interest | constraint | alternatives", note: "Do not assume every stated limit is a bargaining tactic." },
+    retrieve: { prompt: "What two interests are tested?", answer: "規制対応と顧客への約束", distractors: ["期限と価格", "担当者の好みと天気"] },
+    produce: { prompt: "Ask why an exclusivity term matters", modelAnswer: "独占条項が必要なのは、投資回収を守るためでしょうか。それとも情報管理のためですか。" },
+    reflect: { japanese: "相手の利害を勝手に定義せず、確認します。", reading: "I verify rather than define the other side’s interests for them.", note: "Accurate interests create legitimate trades." },
+  }),
+  c1Lesson({
+    id: "c1-negotiation-package", curriculumNodeId: "c1-module-negotiation", durationMinutes: 53,
+    skillIds: ["speaking", "interaction", "register", "pragmatics"], title: "Build a conditional package", canDo: "Link concessions across scope, timing, price, and risk so no concession is mistaken for a unilateral promise.",
+    input: { japanese: "期間を一年にしていただけるなら、初期費用を下げられます。ただし、対象範囲は現行案に限定させてください。", reading: "If the term is one year, we can reduce the initial fee, provided scope stays within the current proposal.", note: "The package makes each movement conditional and preserves the scope boundary." },
+    notice: { japanese: "もしAならB　｜　ただしC　｜　全体としての価値", reading: "if A then B | provided C | package value", note: "Separate exploratory packages from accepted agreements." },
+    retrieve: { prompt: "What condition limits the reduced fee?", answer: "一年契約で現行範囲に限定する", distractors: ["費用を無条件で下げる", "対象範囲を無制限にする"] },
+    produce: { prompt: "Trade earlier delivery for reduced scope", modelAnswer: "範囲を主要機能に絞っていただければ、二週間早く納品できます。追加機能は次期に分ける条件です。" },
+    reflect: { japanese: "仮の提案を、確定した合意として記録しません。", reading: "I do not record a hypothetical package as a final agreement.", note: "Mark proposal status and expiry where relevant." },
+  }),
+  c1Lesson({
+    id: "c1-negotiation-deadlock", curriculumNodeId: "c1-module-negotiation", durationMinutes: 52,
+    skillIds: ["listening", "speaking", "interaction", "register"], title: "Diagnose and break a deadlock", canDo: "Identify whether impasse comes from authority, facts, criteria, timing, or incompatible interests and choose a fitting process move.",
+    input: { japanese: "金額の差ではなく、双方とも例外を承認する権限がないことが停滞の原因ですね。決裁者を含めた場を設定しましょう。", reading: "The obstacle is not the price gap; neither side has authority to approve an exception. Let’s include the decision makers.", note: "The process diagnosis prevents repeated bargaining by people without authority." },
+    notice: { japanese: "権限　｜　事実認識　｜　評価基準　｜　時間圧力　｜　利害の非両立", reading: "authority | facts | criteria | time pressure | incompatible interests", note: "Different deadlocks require escalation, evidence, criteria, pause, or a no-deal decision." },
+    retrieve: { prompt: "What blocks agreement?", answer: "例外を承認する権限がない", distractors: ["金額の差だけ", "会議の言語"] },
+    produce: { prompt: "Propose an evidence-gathering pause", modelAnswer: "前提となる需要予測が一致していません。双方でデータを確認し、明日再開しませんか。" },
+    reflect: { japanese: "停滞を相手の性格ではなく、解ける構造として診断します。", reading: "I diagnose impasse as a solvable structure, not a personality flaw.", note: "Recognize when no agreement is preferable to a bad one." },
+  }),
+  c1Lesson({
+    id: "c1-negotiation-close", curriculumNodeId: "c1-module-negotiation", durationMinutes: 52,
+    skillIds: ["speaking", "writing", "interaction", "register"], title: "Close a high-stakes agreement safely", canDo: "Separate agreed terms, conditions, open items, authority, and implementation triggers in a precise close.",
+    input: { japanese: "本日合意したのは価格と期間です。法務確認を条件とし、責任範囲は未決定です。両社の承認後に契約が発効します。", reading: "Today we agreed on price and term, subject to legal review. Liability remains open; the contract takes effect after both approvals.", note: "The close prevents partial agreement from being represented as an effective contract." },
+    notice: { japanese: "合意済み　｜　条件付き　｜　未決定　｜　承認権限　｜　発効条件", reading: "agreed | conditional | open | authority | effective trigger", note: "Use the governing legal process for binding commitments." },
+    retrieve: { prompt: "When does the agreement take effect?", answer: "両社の承認後", distractors: ["会議終了時", "価格を話した時"] },
+    produce: { prompt: "Close a partial agreement with one open term", modelAnswer: "納期と範囲には合意しました。支払条件は未決定で、双方の正式承認後に開始します。" },
+    reflect: { japanese: "口頭の理解と、法的な発効を区別します。", reading: "I distinguish shared verbal understanding from legal effectiveness.", note: "Escalate legal interpretation to qualified counsel." },
+  }),
+  c1Lesson({
+    id: "c1-presentation-structure", curriculumNodeId: "c1-module-presentations", durationMinutes: 53,
+    skillIds: ["speaking", "listening", "register", "vocabulary"], title: "Design an expert presentation", canDo: "Build a through-line from audience decision to evidence, implication, recommendation, and limitations.",
+    input: { japanese: "最初に本日判断いただきたい点を示し、その後、根拠、選択肢への影響、推奨案、限界の順にご説明します。", reading: "I will begin with today’s decision, then explain evidence, impact on options, recommendation, and limitations.", note: "The structure is organized by the audience’s decision rather than the presenter’s research chronology." },
+    notice: { japanese: "聞き手の判断　→　根拠　→　意味　→　提案　→　限界", reading: "audience decision → evidence → meaning → proposal → limits", note: "Signpost transitions when the argument contains multiple evidence types." },
+    retrieve: { prompt: "What comes first?", answer: "聞き手に求める判断", distractors: ["調査を始めた日", "すべての参考文献"] },
+    produce: { prompt: "Preview a recommendation presentation", modelAnswer: "本日は導入可否をご判断いただくため、結果、リスク、二つの選択肢、推奨案の順に説明します。" },
+    reflect: { japanese: "各節が中心判断にどう貢献するかを確認します。", reading: "I check how each section contributes to the central decision.", note: "Remove detail that does not serve comprehension or accountability." },
+  }),
+  c1Lesson({
+    id: "c1-presentation-evidence", curriculumNodeId: "c1-module-presentations", durationMinutes: 53,
+    skillIds: ["speaking", "reading", "listening", "pragmatics"], title: "Explain complex evidence orally", canDo: "Translate uncertainty, comparison, and causal limits into speech without oversimplifying the result.",
+    input: { japanese: "平均では改善していますが、区間にはゼロも含まれるため、効果が確定したとは言えません。実務上は追加検証が必要です。", reading: "The average improves, but the interval includes zero, so the effect is not conclusive. Operationally, further validation is needed.", note: "The speaker converts a statistical limitation into its decision consequence." },
+    notice: { japanese: "観測結果　｜　不確実性　｜　言えないこと　｜　判断への影響", reading: "observed result | uncertainty | unsupported claim | decision impact", note: "Do not replace a technical uncertainty with vague language that conceals its direction." },
+    retrieve: { prompt: "Why is the effect not conclusive?", answer: "区間にゼロが含まれる", distractors: ["平均が改善した", "追加検証が不要だから"] },
+    produce: { prompt: "Explain a correlation without claiming cause", modelAnswer: "二つの変化は同時に見られましたが、このデータだけで一方が原因とは判断できません。" },
+    reflect: { japanese: "専門用語を減らしても、証拠の限界は減らしません。", reading: "I reduce jargon without reducing evidential limits.", note: "Offer technical detail in backup material." },
+  }),
+  c1Lesson({
+    id: "c1-presentation-questions", curriculumNodeId: "c1-module-presentations", durationMinutes: 52,
+    skillIds: ["listening", "speaking", "interaction", "register"], title: "Handle a difficult question precisely", canDo: "Separate a question’s factual, evaluative, and challenging parts and answer within the evidence available.",
+    input: { japanese: "ご質問には二点あると理解しました。費用の事実関係と、現時点で実施すべきかという判断です。まず費用からお答えします。", reading: "I hear two parts: the cost facts and whether implementation is justified now. I will answer cost first.", note: "Decomposing the question makes a complete, traceable response possible." },
+    notice: { japanese: "質問を分解　｜　答えられる範囲　｜　根拠　｜　未確認事項", reading: "decompose | answerable scope | evidence | unknowns", note: "Acknowledge a hostile tone only when needed; address the substantive question first." },
+    retrieve: { prompt: "What is answered first?", answer: "費用の事実関係", distractors: ["実施の最終判断", "質問者の意図"] },
+    produce: { prompt: "Answer what you know and defer one detail", modelAnswer: "全体傾向は改善しています。地域別の数値は今手元にないため、確認して本日中に共有します。" },
+    reflect: { japanese: "分からないことを埋めず、回答期限と責任を示します。", reading: "I do not fill gaps; I give an owner and deadline for the answer.", note: "Follow through in the promised channel." },
+  }),
+  c1Lesson({
+    id: "c1-presentation-recover", curriculumNodeId: "c1-module-presentations", durationMinutes: 52,
+    skillIds: ["speaking", "interaction", "register", "pragmatics"], title: "Recover when a presentation goes off course", canDo: "Detect misunderstanding or time loss, re-anchor the decision, compress safely, and renegotiate depth.",
+    input: { japanese: "説明が細部に入りすぎました。残り時間を考え、判断に必要な結論とリスクに絞ります。詳細は質疑で扱ってもよろしいでしょうか。", reading: "I went too far into detail. Given the time, I will focus on the conclusion and risks needed for the decision. May we handle details in Q&A?", note: "The presenter owns the drift, protects decision-critical content, and obtains consent for the revised format." },
+    notice: { japanese: "ずれを認める　｜　中心判断　｜　残す内容　｜　新しい進め方", reading: "acknowledge drift | central decision | retained content | revised process", note: "Compression must retain material caveats and not only favorable results." },
+    retrieve: { prompt: "What will remain in the shortened talk?", answer: "結論と主要なリスク", distractors: ["細部だけ", "質疑を完全に削除する"] },
+    produce: { prompt: "Recover after the audience misreads the recommendation", modelAnswer: "私の説明が不明確でした。推奨しているのは全面導入ではなく、条件付きの試験です。前提から簡潔に戻ります。" },
+    reflect: { japanese: "発表を守るより、共有理解を回復します。", reading: "I recover shared understanding rather than defend the script.", note: "Audience signals are evidence for adaptation." },
+  }),
+];

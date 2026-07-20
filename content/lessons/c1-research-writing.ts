@@ -1,0 +1,78 @@
+import { defineCommunicationLesson, type CommunicationLessonSeed } from "@/content/lessons/define-communication-lesson";
+
+const c1Lesson = (seed: Omit<CommunicationLessonSeed, "stageId">) => defineCommunicationLesson({ ...seed, stageId: "c1" });
+
+export const c1ResearchWritingLessons = [
+  c1Lesson({
+    id: "c1-research-question", curriculumNodeId: "c1-module-research", durationMinutes: 55,
+    skillIds: ["reading", "writing", "speaking", "kanji"], title: "Frame a researchable question", canDo: "Turn a broad concern into a bounded question with population, comparison, outcome, context, and timeframe.",
+    input: { japanese: "地方在住の成人学習者において、週二回の会話練習は、自己学習のみと比べ、三か月後の修復行動を増やすか。", reading: "Among adult rural learners, does twice-weekly conversation practice increase repair behavior after three months versus self-study alone?", note: "The question identifies who, intervention, comparison, outcome, and time." },
+    notice: { japanese: "対象　｜　比較　｜　測る結果　｜　文脈　｜　期間", reading: "population | comparison | outcome | context | timeframe", note: "A researchable question need not pretend that every construct has one perfect measure." },
+    retrieve: { prompt: "What outcome is measured?", answer: "三か月後の修復行動", distractors: ["地方の人口", "週二回という期間だけ"] },
+    produce: { prompt: "Bound a question about remote work and coordination", modelAnswer: "国内の分散チームで、週一回の対面会議は、完全遠隔と比べ、半年後の調整遅延を減らすか。" },
+    reflect: { japanese: "答えが出たとき、どの判断が変わるかを確認します。", reading: "I identify which decision an answer would change.", note: "Decision relevance and scholarly value can coexist." },
+  }),
+  c1Lesson({
+    id: "c1-research-synthesis", curriculumNodeId: "c1-module-research", durationMinutes: 55,
+    skillIds: ["reading", "writing", "kanji", "vocabulary"], title: "Synthesize sources by claim", canDo: "Organize multiple sources around agreement, mechanism, contradiction, and evidence gaps rather than article order.",
+    input: { japanese: "三研究は短期的な改善で一致するが、想定する仕組みは異なる。長期効果を測ったのは一研究だけである。", reading: "Three studies agree on short-term improvement but propose different mechanisms; only one measures long-term effects.", note: "The synthesis compares conclusions, explanations, and coverage across sources." },
+    notice: { japanese: "一致　｜　不一致　｜　方法差　｜　対象差　｜　未検証の範囲", reading: "agreement | disagreement | method difference | population difference | untested scope", note: "Citation accumulation is not synthesis." },
+    retrieve: { prompt: "What evidence gap remains?", answer: "長期効果の検証が少ない", distractors: ["短期改善の研究がない", "仕組みが完全に一致する"] },
+    produce: { prompt: "Synthesize two conflicting findings by population", modelAnswer: "都市部では効果が見られましたが、地方の研究では確認されていません。対象条件が結果差を説明する可能性があります。" },
+    reflect: { japanese: "出典ごとではなく、問いに必要な関係で配置します。", reading: "I organize by relationships needed to answer the question, not by source.", note: "Preserve minority findings when method quality warrants." },
+  }),
+  c1Lesson({
+    id: "c1-research-interpretation", curriculumNodeId: "c1-module-research", durationMinutes: 55,
+    skillIds: ["reading", "writing", "speaking", "pragmatics"], title: "Separate evidence from interpretation", canDo: "Label observed result, analytic choice, plausible explanation, and speculative extension in research discussion.",
+    input: { japanese: "離脱率は低下した。これは観測結果である。支援機能が原因だという説明は妥当だが、比較群がないため確定できない。", reading: "Dropout decreased; that is observed. Support features are a plausible explanation, but without a comparison group causality is unconfirmed.", note: "The account distinguishes data from one interpretation and its design limit." },
+    notice: { japanese: "観測　｜　分析上の選択　｜　解釈　｜　推測　｜　代替説明", reading: "observation | analytic choice | interpretation | speculation | alternative explanation", note: "Confident prose must not erase epistemic status." },
+    retrieve: { prompt: "Why is causality unconfirmed?", answer: "比較群がない", distractors: ["離脱率が下がった", "支援機能が存在する"] },
+    produce: { prompt: "Report a correlation with an alternative explanation", modelAnswer: "利用時間と成績には関連がありましたが、意欲の高い人ほど長く利用した可能性もあります。" },
+    reflect: { japanese: "説明の魅力ではなく、設計が許す強さで書きます。", reading: "I write to the strength permitted by the design, not the appeal of the explanation.", note: "State what additional evidence would discriminate alternatives." },
+  }),
+  c1Lesson({
+    id: "c1-research-limitations", curriculumNodeId: "c1-module-research", durationMinutes: 55,
+    skillIds: ["reading", "writing", "speaking", "kanji"], title: "Discuss limitations as decision boundaries", canDo: "Explain how sampling, measurement, design, and context constrain claims and next decisions.",
+    input: { japanese: "参加者が自主応募者に偏っているため、関心の低い層への一般化は難しい。ただし、継続利用者の行動を理解する目的には有用である。", reading: "Because participants self-selected, generalization to low-interest groups is difficult; the study remains useful for understanding continuing users.", note: "The limitation narrows the claim without declaring the entire study useless." },
+    notice: { japanese: "限界の原因　｜　影響する主張　｜　影響しない用途　｜　必要な次の研究", reading: "source of limit | affected claim | unaffected use | needed next study", note: "Generic limitation lists do not tell a reader how interpretation changes." },
+    retrieve: { prompt: "Which group is hard to generalize to?", answer: "関心の低い層", distractors: ["継続利用者", "自主応募者だけ"] },
+    produce: { prompt: "Bound a single-site study", modelAnswer: "一組織の事例なので他業界への一般化は限定的ですが、この組織の運用改善には直接利用できます。" },
+    reflect: { japanese: "限界を儀式的に並べず、結論の範囲を変えます。", reading: "I use limitations to change the claim’s scope, not as a ritual list.", note: "Connect each major limitation to a remedy or cautious use." },
+  }),
+  c1Lesson({
+    id: "c1-writing-decision-record", curriculumNodeId: "c1-module-professional-writing", durationMinutes: 55,
+    skillIds: ["writing", "reading", "kanji", "register"], title: "Write an auditable decision record", canDo: "Record context, decision, rationale, alternatives, dissent, conditions, owners, and review triggers concisely.",
+    input: { japanese: "決定：三か月の試験導入。理由：需要は有望だが長期費用が未確認。反対意見：現場負担。見直し条件：利用率60％未満。", reading: "Decision: three-month pilot. Rationale: demand is promising, long-term cost unknown. Dissent: field burden. Review trigger: usage below 60%.", note: "The record preserves uncertainty and dissent that matter to later review." },
+    notice: { japanese: "背景　｜　決定　｜　理由　｜　代替案　｜　異論　｜　担当　｜　見直し", reading: "context | decision | rationale | alternatives | dissent | owner | review", note: "A record should support someone who did not attend the meeting." },
+    retrieve: { prompt: "What triggers review?", answer: "利用率が60％未満", distractors: ["三か月たっただけ", "需要が有望であること"] },
+    produce: { prompt: "Record a conditional approval", modelAnswer: "決定：法務確認を条件にA案を承認。担当：佐藤。期限：金曜。未解決：責任範囲。" },
+    reflect: { japanese: "後から都合よく書き換えず、当時の根拠を残します。", reading: "I preserve the rationale available at the time rather than rewriting it with hindsight.", note: "Apply the organization’s retention and access policy." },
+  }),
+  c1Lesson({
+    id: "c1-writing-proposal", curriculumNodeId: "c1-module-professional-writing", durationMinutes: 55,
+    skillIds: ["writing", "reading", "kanji", "register"], title: "Write an executive proposal", canDo: "Lead with a decision request, then present evidence, options, recommendation, risk, cost, and implementation conditions.",
+    input: { japanese: "ご判断いただきたいのは、二拠点での試験導入の可否です。全体導入より初期費用を抑え、主要リスクを検証できます。", reading: "The requested decision is whether to pilot at two sites. Compared with full rollout, this lowers initial cost and tests key risks.", note: "The proposal begins with the reader’s action and the recommendation’s comparative value." },
+    notice: { japanese: "必要な判断　｜　選択肢　｜　推奨　｜　根拠　｜　リスク　｜　実施条件", reading: "decision | options | recommendation | evidence | risk | conditions", note: "Do not bury an approval request after background chronology." },
+    retrieve: { prompt: "What decision is requested?", answer: "二拠点で試験導入するか", distractors: ["全体導入を即時に行う", "背景だけを確認する"] },
+    produce: { prompt: "Open a proposal to extend a pilot", modelAnswer: "ご承認いただきたいのは、試験期間を一か月延長する案です。季節差を確認し、誤った全体判断を避けられます。" },
+    reflect: { japanese: "推奨案に不利な重要情報も、判断前に示します。", reading: "I present material information unfavorable to my recommendation before the decision.", note: "Decision-ready writing is accountable, not promotional." },
+  }),
+  c1Lesson({
+    id: "c1-writing-analysis", curriculumNodeId: "c1-module-professional-writing", durationMinutes: 55,
+    skillIds: ["writing", "reading", "kanji", "pragmatics"], title: "Write a concise analytical brief", canDo: "Combine multiple evidence streams, distinguish confidence levels, and state implications for action.",
+    input: { japanese: "利用データと聞き取りは改善を示す一方、費用資料は未確定である。したがって、効果への確信は中程度、採算性への確信は低い。", reading: "Usage data and interviews indicate improvement, while cost data remain unsettled. Confidence in effect is moderate; confidence in viability is low.", note: "The brief assigns different confidence levels to distinct decision dimensions." },
+    notice: { japanese: "証拠源　｜　一致／矛盾　｜　確信度　｜　判断への含意　｜　情報不足", reading: "evidence sources | agreement/conflict | confidence | decision implication | gaps", note: "One overall confidence label can hide a critical weak dimension." },
+    retrieve: { prompt: "Where is confidence low?", answer: "採算性", distractors: ["効果", "利用データの存在"] },
+    produce: { prompt: "State separate confidence in demand and cost", modelAnswer: "需要の根拠は強いですが、運用費は推定幅が大きいため、採算性の判断には追加資料が必要です。" },
+    reflect: { japanese: "結論の各部分を、対応する証拠に結びます。", reading: "I link each part of the conclusion to its supporting evidence.", note: "Use traceable sources and versioned inputs." },
+  }),
+  c1Lesson({
+    id: "c1-writing-sensitive", curriculumNodeId: "c1-module-professional-writing", durationMinutes: 55,
+    skillIds: ["writing", "interaction", "register", "pragmatics"], title: "Write sensitive correspondence", canDo: "Communicate refusal, correction, escalation, or impact with factual precision, dignity, and a usable next step.",
+    input: { japanese: "ご提案の目的は理解しておりますが、現在の安全基準では承認できません。基準を満たす代替案であれば、再検討いたします。", reading: "We understand the proposal’s purpose but cannot approve it under current safety standards. We will reconsider an alternative that meets them.", note: "The refusal names the governing criterion and leaves a legitimate route forward." },
+    notice: { japanese: "相手の目的　＋　判断　＋　根拠　＋　影響　＋　次の選択肢", reading: "their purpose + decision + basis + impact + next option", note: "Courtesy must not conceal a definitive decision or its consequences." },
+    retrieve: { prompt: "What route remains open?", answer: "安全基準を満たす代替案", distractors: ["同じ案を無条件で承認", "基準を非公開にする"] },
+    produce: { prompt: "Correct a senior stakeholder’s factual error respectfully", modelAnswer: "一点、記録と異なる点がございます。承認日は12日ではなく15日です。原資料を添付しますので、ご確認ください。" },
+    reflect: { japanese: "人物評価ではなく、確認できる事実と行動を書きます。", reading: "I write verifiable facts and actions rather than character judgments.", note: "Use appropriate confidential channels for sensitive information." },
+  }),
+];

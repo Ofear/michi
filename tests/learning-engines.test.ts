@@ -36,6 +36,19 @@ describe("next activity selection", () => {
     );
     expect(selection?.node.id).toBe("a1-foundation");
   });
+
+  it("does not reopen remediation after the stage assessment is complete", () => {
+    const dailyLifePath = canonicalCurriculum.paths.find((path) => path.id === "daily-life");
+    const completedA0 = new Set(
+      dailyLifePath?.nodeIds.filter((nodeId) => canonicalCurriculum.nodes.find((node) => node.id === nodeId)?.stageId === "a0"),
+    );
+    const selection = selectNextActivity(
+      canonicalCurriculum,
+      { completedNodeIds: completedA0, skillMastery: { listening: 0.2 }, dueReviewNodeIds: [], activePathId: "daily-life" },
+      0.8,
+    );
+    expect(selection).toMatchObject({ reason: "path-progression", node: { id: "a1-foundation" } });
+  });
 });
 
 describe("FSRS scheduling", () => {

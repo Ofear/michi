@@ -1,0 +1,78 @@
+import { defineCommunicationLesson, type CommunicationLessonSeed } from "@/content/lessons/define-communication-lesson";
+
+const b2Lesson = (seed: Omit<CommunicationLessonSeed, "stageId">) => defineCommunicationLesson({ ...seed, stageId: "b2" });
+
+export const b2MeetingReadingLessons = [
+  b2Lesson({
+    id: "b2-meeting-agenda", curriculumNodeId: "b2-module-meetings", durationMinutes: 43,
+    skillIds: ["listening", "speaking", "interaction", "register"], title: "Frame a decision meeting", canDo: "Clarify purpose, decision scope, constraints, and information gaps at the start of a meeting.",
+    input: { japanese: "今日決めたいのは実施時期です。予算は確定済みですが、人員については追加確認が必要です。", reading: "What we want to decide today is implementation timing. Budget is confirmed, but staffing needs further checking.", note: "The frame separates today’s decision from fixed and unresolved inputs." },
+    notice: { japanese: "目的　｜　決定範囲　｜　前提　｜　未確認事項", reading: "purpose | decision scope | assumptions | unknowns", note: "A meeting cannot make a sound decision when unresolved inputs are presented as settled." },
+    retrieve: { prompt: "What is today’s decision?", answer: "実施時期", distractors: ["予算", "人員の採用"] },
+    produce: { prompt: "Open a meeting to choose one pilot location", modelAnswer: "今日決めたいのは試験実施の場所です。期間は決まっていますが、利用者数はまだ確認中です。" },
+    reflect: { japanese: "この情報がないまま、今日決めても大丈夫ですか。", reading: "Is it acceptable to decide today without this information?", note: "Make the cost of uncertainty explicit." },
+  }),
+  b2Lesson({
+    id: "b2-meeting-clarify", curriculumNodeId: "b2-module-meetings", durationMinutes: 43,
+    skillIds: ["listening", "speaking", "interaction", "pragmatics"], title: "Surface hidden disagreement", canDo: "Distinguish disagreement about facts, goals, criteria, and risk tolerance.",
+    input: { japanese: "結論が違うというより、重視している基準が違うのではないでしょうか。", reading: "Rather than simply having different conclusions, perhaps we prioritize different criteria.", note: "This reframe moves the discussion from positions to the basis of judgment." },
+    notice: { japanese: "事実認識　｜　目的　｜　判断基準　｜　リスクの受け止め方", reading: "facts | goal | criteria | risk tolerance", note: "Different disagreement types require different resolution." },
+    retrieve: { prompt: "What difference is proposed?", answer: "重視する判断基準", distractors: ["日本語の能力", "会議室の場所"] },
+    produce: { prompt: "Ask whether the disagreement is about cost or acceptable risk", modelAnswer: "費用の見方が違うのでしょうか。それとも、許容できるリスクが違うのでしょうか。" },
+    reflect: { japanese: "一致している点を先に確認しましょう。", reading: "Let’s first confirm where we agree.", note: "Common ground narrows the actual decision." },
+  }),
+  b2Lesson({
+    id: "b2-meeting-summarize", curriculumNodeId: "b2-module-meetings", durationMinutes: 42,
+    skillIds: ["listening", "speaking", "interaction", "register"], title: "Summarize a complex discussion", canDo: "State agreed facts, open questions, options, and the decision still required.",
+    input: { japanese: "ここまでで、必要性には合意しています。未解決なのは費用負担で、選択肢は全体実施か段階実施の二つです。", reading: "So far, we agree on the need. Cost allocation remains unresolved, with two options: full or phased implementation.", note: "The summary distinguishes agreement from the remaining issue and available choices." },
+    notice: { japanese: "合意済み　｜　未解決　｜　選択肢　｜　次の判断", reading: "agreed | unresolved | options | next decision", note: "A useful summary reduces discussion state without erasing minority concerns." },
+    retrieve: { prompt: "What remains unresolved?", answer: "費用負担", distractors: ["実施の必要性", "選択肢の数"] },
+    produce: { prompt: "Summarize agreement on goal and disagreement on method", modelAnswer: "目標には合意していますが、進め方は未決定です。一括実施と試験導入を比較する必要があります。" },
+    reflect: { japanese: "抜けている懸念があれば教えてください。", reading: "Please tell me if any concern is missing.", note: "Invite correction before using the summary as a decision basis." },
+  }),
+  b2Lesson({
+    id: "b2-meeting-close", curriculumNodeId: "b2-module-meetings", durationMinutes: 42,
+    skillIds: ["listening", "speaking", "interaction", "writing"], title: "Close with ownership and review", canDo: "Confirm decision, rationale, owners, dates, and a trigger for reconsideration.",
+    input: { japanese: "試験導入で進めます。理由はリスクを限定できるためです。担当はA、期限は月末、利用率が低ければ見直します。", reading: "We will proceed with a pilot because it limits risk. A owns it, due month-end, with review if usage is low.", note: "The close preserves why the decision was made and when it may change." },
+    notice: { japanese: "決定　｜　理由　｜　担当　｜　期限　｜　見直し条件", reading: "decision | rationale | owner | due date | review condition", note: "A reversible decision should specify the evidence that triggers review." },
+    retrieve: { prompt: "What triggers reconsideration?", answer: "利用率が低い場合", distractors: ["月末になっただけ", "担当者がAであること"] },
+    produce: { prompt: "Close a decision with owner and review date", modelAnswer: "A案で進め、田中さんが金曜日までに実施します。二週間後に結果を見直します。" },
+    reflect: { japanese: "決定に参加していない人にも伝わる記録を残します。", reading: "I leave a record understandable to people not in the meeting.", note: "The written outcome is part of the meeting." },
+  }),
+  b2Lesson({
+    id: "b2-reading-claim-map", curriculumNodeId: "b2-module-abstract-reading", durationMinutes: 45,
+    skillIds: ["reading", "kanji", "vocabulary", "grammar"], title: "Map claims in detailed non-fiction", canDo: "Distinguish central claim, supporting claims, examples, and background in a detailed text.",
+    input: { japanese: "筆者の中心的な主張は制度の廃止ではなく、対象に応じた柔軟な運用の必要性である。", reading: "The author’s central claim is not abolition of the system but the need for flexible operation according to the target.", note: "Contrast frames often reveal the actual thesis by rejecting a simpler interpretation." },
+    notice: { japanese: "中心主張　｜　補助的主張　｜　例　｜　背景説明", reading: "main claim | supporting claim | example | background", note: "Repeated vocabulary does not automatically mark the thesis." },
+    retrieve: { prompt: "What does the author advocate?", answer: "対象に応じた柔軟な運用", distractors: ["制度の全面廃止", "現状を無条件に維持"] },
+    produce: { prompt: "State a thesis as ‘not X but Y’", modelAnswer: "筆者が求めているのは利用の禁止ではなく、透明なルール作りです。" },
+    reflect: { japanese: "この解釈を支える段落はどこですか。", reading: "Which paragraph supports this interpretation?", note: "Anchor the map to textual evidence." },
+  }),
+  b2Lesson({
+    id: "b2-reading-evidence", curriculumNodeId: "b2-module-abstract-reading", durationMinutes: 45,
+    skillIds: ["reading", "kanji", "vocabulary", "pragmatics"], title: "Evaluate textual evidence", canDo: "Identify what kind of evidence a text uses and whether it supports the stated scope.",
+    input: { japanese: "調査は三都市の利用者を対象としており、地方全体に結果を広げるには注意が必要だ。", reading: "The survey covers users in three cities, so caution is needed in generalizing results to all rural areas.", note: "Sample and target population determine how far the evidence travels." },
+    notice: { japanese: "調査対象　｜　比較対象　｜　期間　｜　一般化の範囲", reading: "sample | comparison | period | scope of generalization", note: "A large number alone does not guarantee relevant coverage." },
+    retrieve: { prompt: "Why is broad generalization limited?", answer: "対象が三都市の利用者だから", distractors: ["調査に数字がないから", "地方が存在しないから"] },
+    produce: { prompt: "State a limitation of a one-month study", modelAnswer: "調査期間が一か月だけなので、長期的な変化までは判断できません。" },
+    reflect: { japanese: "この証拠で言えることと言えないことを分けます。", reading: "I separate what the evidence can and cannot establish.", note: "Preserve scope in summaries and discussion." },
+  }),
+  b2Lesson({
+    id: "b2-reading-implication", curriculumNodeId: "b2-module-abstract-reading", durationMinutes: 45,
+    skillIds: ["reading", "kanji", "grammar", "vocabulary"], title: "Infer an implication carefully", canDo: "Infer an unstated consequence from linked claims and distinguish it from explicit text.",
+    input: { japanese: "制度を維持する費用は年々増えている。一方、利用者は減少している。", reading: "The cost of maintaining the system rises yearly, while users decline.", note: "The text supports an inference of growing cost per user, but not automatically a recommendation to abolish the system." },
+    notice: { japanese: "本文に明記　｜　論理的に示唆　｜　読者の推測", reading: "explicit | logically implied | reader speculation", note: "Label the status of your interpretation." },
+    retrieve: { prompt: "What is reasonably implied?", answer: "利用者一人あたりの維持負担が増える可能性", distractors: ["制度は必ず廃止される", "費用は下がっている"] },
+    produce: { prompt: "State an implication with appropriate caution", modelAnswer: "この傾向が続けば、現在の運用を見直す必要が出る可能性があります。" },
+    reflect: { japanese: "それは本文の結論ですか、私の推論ですか。", reading: "Is that the text’s conclusion or my inference?", note: "Keep attribution transparent." },
+  }),
+  b2Lesson({
+    id: "b2-reading-synthesize", curriculumNodeId: "b2-module-abstract-reading", durationMinutes: 45,
+    skillIds: ["reading", "writing", "kanji", "interaction"], title: "Synthesize sections of a detailed text", canDo: "Combine a text’s claim, strongest support, counterpoint, and unresolved question in a concise account.",
+    input: { japanese: "筆者は柔軟な制度を提案し、三都市の事例で有効性を示しています。一方、費用と地方への適用は未解決です。", reading: "The author proposes a flexible system and shows effectiveness through three-city cases, while cost and rural applicability remain unresolved.", note: "The synthesis represents both the proposal’s support and its open limits." },
+    notice: { japanese: "提案　＋　強い根拠　＋　反対材料　＋　未解決", reading: "proposal + strongest support + counterevidence + unresolved", note: "Do not summarize by listing paragraphs in order." },
+    retrieve: { prompt: "What remains unresolved?", answer: "費用と地方への適用", distractors: ["三都市の事例", "柔軟な制度という提案"] },
+    produce: { prompt: "Write a balanced two-sentence synthesis", modelAnswer: "記事は段階導入が有効だと主張し、試験結果を根拠にしています。ただし、長期費用については十分に検討されていません。" },
+    reflect: { japanese: "反対の立場の人も、この要約を正確だと認めるでしょうか。", reading: "Would someone with the opposing view accept this summary as accurate?", note: "Fair synthesis is a prerequisite for productive critique." },
+  }),
+];

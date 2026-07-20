@@ -4,6 +4,7 @@ import {
   fsrs,
   generatorParameters,
   type Card,
+  type CardInput,
   type Grade,
   type RecordLogItem,
 } from "ts-fsrs";
@@ -22,7 +23,7 @@ export function createReviewCard(now = new Date()): Card {
 }
 
 export function scheduleReview(
-  card: Card,
+  card: Card | CardInput,
   rating: ReviewRating,
   reviewedAt: Date,
   retentionTarget: number,
@@ -36,4 +37,3 @@ export function getDueCards<T extends { card: Card }>(records: T[], at: Date): T
     .filter((record) => new Date(record.card.due).getTime() <= at.getTime())
     .sort((left, right) => new Date(left.card.due).getTime() - new Date(right.card.due).getTime());
 }
-

@@ -1,0 +1,78 @@
+import { defineCommunicationLesson, type CommunicationLessonSeed } from "@/content/lessons/define-communication-lesson";
+
+const b2Lesson = (seed: Omit<CommunicationLessonSeed, "stageId">) => defineCommunicationLesson({ ...seed, stageId: "b2" });
+
+export const b2HonorificArgumentLessons = [
+  b2Lesson({
+    id: "b2-honorific-direction", curriculumNodeId: "b2-module-honorifics", durationMinutes: 42,
+    skillIds: ["listening", "speaking", "grammar", "register"], title: "Track honorific direction", canDo: "Identify whose action is elevated or humbled and preserve participant roles.",
+    input: { japanese: "先生がおっしゃいました。　｜　私から先生に申し上げました。", reading: "The teacher said it. | I said it to the teacher.", note: "尊敬語 elevates the subject’s action; 謙譲語 lowers the speaker-side action toward a respected other." },
+    notice: { japanese: "おっしゃる／ご覧になる　｜　申し上げる／拝見する", reading: "say/see respectfully | say/see humbly", note: "First identify actor and direction; then choose the form." },
+    retrieve: { prompt: "Which form means ‘I humbly viewed it’?", answer: "拝見しました", distractors: ["ご覧になりました", "見られました"] },
+    produce: { prompt: "Report respectfully that the manager will come", modelAnswer: "部長がいらっしゃいます。" },
+    reflect: { japanese: "誰の行動か分からなければ、名前を入れて確認します。", reading: "If the actor is unclear, I confirm with the person’s name.", note: "Honorific form should clarify social direction, not obscure agency." },
+  }),
+  b2Lesson({
+    id: "b2-honorific-service", curriculumNodeId: "b2-module-honorifics", durationMinutes: 41,
+    skillIds: ["listening", "speaking", "interaction", "register"], title: "Understand operational service honorifics", canDo: "Follow common service expressions and extract the action, condition, and timing beneath them.",
+    input: { japanese: "少々お待ちください。確認が取れ次第、ご案内いたします。", reading: "Please wait a moment. We will guide you as soon as confirmation is obtained.", note: "Set phrases mark respect, but the operational meaning is wait now, then receive guidance after confirmation." },
+    notice: { japanese: "お待ちください　｜　承ります　｜　ご用意いたします　｜　お伺いします", reading: "please wait | we accept | we prepare | I ask/visit", note: "Translate the action and owner before responding to the register." },
+    retrieve: { prompt: "What triggers the next guidance?", answer: "確認が取れたら", distractors: ["すぐ無条件に", "客が帰ったら"] },
+    produce: { prompt: "Confirm the operational meaning in plain polite Japanese", modelAnswer: "確認が終わったら、案内していただけるということですね。" },
+    reflect: { japanese: "丁寧な表現でも、期限がなければ確認します。", reading: "Even with polite wording, I confirm timing when it is missing.", note: "Formality does not replace a service commitment." },
+  }),
+  b2Lesson({
+    id: "b2-honorific-request", curriculumNodeId: "b2-module-honorifics", durationMinutes: 41,
+    skillIds: ["speaking", "interaction", "grammar", "register"], title: "Make a formal request without stacking", canDo: "Use one stable formal request pattern and avoid redundant or malformed honorific stacking.",
+    input: { japanese: "資料をご確認いただけますでしょうか。", reading: "Could I ask you to check the materials?", note: "ご＋action stem＋いただく creates a formal request. One controlled pattern is safer than piling up respectful markers." },
+    notice: { japanese: "ご確認いただく　｜　お知らせいただく　｜　ご対応いただく", reading: "have you confirm | have you notify | have you respond", note: "Some Sino-Japanese nouns take ご; many native verbs take お, but lexical exceptions require review." },
+    retrieve: { prompt: "Which form is a stable formal request to reply?", answer: "ご返信いただけますでしょうか", distractors: ["ご返信になられていただけますか", "返信しろでしょうか"] },
+    produce: { prompt: "Ask formally for confirmation by Friday", modelAnswer: "金曜日までにご確認いただけますでしょうか。" },
+    reflect: { japanese: "不自然に長くなるなら、普通の丁寧語に戻します。", reading: "If it becomes unnaturally long, I return to ordinary polite language.", note: "Clarity and correctness are more respectful than decorative complexity." },
+  }),
+  b2Lesson({
+    id: "b2-honorific-repair", curriculumNodeId: "b2-module-honorifics", durationMinutes: 41,
+    skillIds: ["listening", "speaking", "interaction", "pragmatics"], title: "Recover when honorifics fail", canDo: "Repair an unknown or mistaken honorific form with clear polite Japanese while maintaining rapport.",
+    input: { japanese: "敬語がうまく使えず、失礼しました。確認したいのは、提出日が金曜日かどうかです。", reading: "I am sorry my honorific language was not good. What I want to confirm is whether the due date is Friday.", note: "A brief apology plus a clear ordinary-polite restatement restores the task." },
+    notice: { japanese: "失礼しました　＋　確認したいのは…", reading: "my apologies + what I want to confirm is…", note: "Do not abandon the interaction because a specialized form is unavailable." },
+    retrieve: { prompt: "What is the repaired question?", answer: "提出日が金曜日かどうか", distractors: ["敬語の試験", "相手の役職"] },
+    produce: { prompt: "Repair an unclear formal request into ordinary polite Japanese", modelAnswer: "言い方が分かりにくくてすみません。明日までに送ってもらえますか。" },
+    reflect: { japanese: "相手の言い方をそのまま無理にまねしません。", reading: "I do not force myself to copy the other person’s form exactly.", note: "Receptive honorific competence can exceed productive range." },
+  }),
+  b2Lesson({
+    id: "b2-argument-claim", curriculumNodeId: "b2-module-argument", durationMinutes: 40,
+    skillIds: ["speaking", "reading", "writing", "interaction"], title: "Build a qualified claim", canDo: "State a clear position, define its scope, and name the criterion on which it depends.",
+    input: { japanese: "都市部では有効な方法だと考えますが、交通手段の少ない地域にそのまま適用するのは難しいでしょう。", reading: "I think it is effective in urban areas, but applying it unchanged in areas with limited transport would be difficult.", note: "The claim names where it works and where transfer requires caution." },
+    notice: { japanese: "主張　＋　適用範囲　＋　判断基準", reading: "claim + scope + criterion", note: "A defensible claim is neither absolute nor empty." },
+    retrieve: { prompt: "Where is direct application questioned?", answer: "交通手段の少ない地域", distractors: ["都市部", "すべての地域で有効"] },
+    produce: { prompt: "Make a bounded claim about remote work", modelAnswer: "集中作業には有効だと思いますが、対面での調整が必要な仕事には限界があります。" },
+    reflect: { japanese: "その範囲を決めた根拠は何ですか。", reading: "What evidence determined that scope?", note: "Invite examination of the boundary, not only agreement with the conclusion." },
+  }),
+  b2Lesson({
+    id: "b2-argument-support", curriculumNodeId: "b2-module-argument", durationMinutes: 40,
+    skillIds: ["speaking", "reading", "writing", "pragmatics"], title: "Connect evidence to a claim", canDo: "Explain how a source, observation, or example supports a conclusion and where it does not.",
+    input: { japanese: "利用率が上がったというデータは、需要があることを示しています。ただし、満足度まで高いとは言えません。", reading: "Data showing increased use indicates demand. However, it does not establish high satisfaction.", note: "The reasoning states what the evidence supports and rejects an unsupported extension." },
+    notice: { japanese: "示している　｜　裏付ける　｜　示していない　｜　別の説明もある", reading: "indicates | supports | does not show | another explanation exists", note: "Evidence relevance and evidence sufficiency are separate." },
+    retrieve: { prompt: "What does higher use not establish?", answer: "満足度が高いこと", distractors: ["需要があること", "利用率が変化したこと"] },
+    produce: { prompt: "Use one observation without overclaiming", modelAnswer: "問い合わせが減ったことは説明が分かりやすくなった可能性を示しますが、原因はそれだけとは限りません。" },
+    reflect: { japanese: "反対の説明が成り立つ可能性はありますか。", reading: "Could an alternative explanation fit?", note: "Test the link before repeating the claim confidently." },
+  }),
+  b2Lesson({
+    id: "b2-argument-challenge", curriculumNodeId: "b2-module-argument", durationMinutes: 40,
+    skillIds: ["listening", "speaking", "interaction", "pragmatics"], title: "Challenge reasoning respectfully", canDo: "Question a premise, comparison, or inference while acknowledging the point that remains valid.",
+    input: { japanese: "方向性には賛成です。ただ、二つの地域では条件が違うため、単純に比較できるでしょうか。", reading: "I agree with the direction. However, since conditions differ in the two areas, can they be compared directly?", note: "The challenge targets comparison validity, not the speaker’s competence." },
+    notice: { japanese: "前提　｜　比較条件　｜　因果関係　｜　例外", reading: "premise | comparison conditions | causality | exception", note: "Name the reasoning step that needs support." },
+    retrieve: { prompt: "What reasoning step is challenged?", answer: "条件の違う地域の単純比較", distractors: ["方向性そのもの", "話者の日本語"] },
+    produce: { prompt: "Challenge a causal claim with an alternative factor", modelAnswer: "その可能性はありますが、同じ時期の価格変更も影響していないでしょうか。" },
+    reflect: { japanese: "どんな情報があれば、この点を判断できますか。", reading: "What information would let us judge this point?", note: "A constructive challenge identifies evidence that could resolve it." },
+  }),
+  b2Lesson({
+    id: "b2-argument-synthesize", curriculumNodeId: "b2-module-argument", durationMinutes: 40,
+    skillIds: ["listening", "speaking", "interaction", "writing"], title: "Synthesize competing positions", canDo: "Summarize agreement, disagreement, tradeoffs, and a conditional way forward.",
+    input: { japanese: "両者とも改善の必要性には同意しています。違いは費用と速度の優先順位です。まず小規模に試す案なら、両方の懸念に対応できます。", reading: "Both sides agree improvement is needed. They differ on prioritizing cost and speed. A small pilot could address both concerns.", note: "The synthesis preserves the real difference and proposes a bounded test." },
+    notice: { japanese: "共通点　｜　相違点　｜　トレードオフ　｜　条件付き提案", reading: "common ground | difference | tradeoff | conditional proposal", note: "Synthesis is not forcing false consensus." },
+    retrieve: { prompt: "What disagreement remains?", answer: "費用と速度の優先順位", distractors: ["改善が必要かどうか", "試す場所の名前"] },
+    produce: { prompt: "Synthesize a convenience-versus-privacy disagreement", modelAnswer: "便利さを高めたい点は共通していますが、個人情報の扱いが懸念です。まず任意参加で試してはどうでしょうか。" },
+    reflect: { japanese: "この提案で解決しない懸念は何ですか。", reading: "Which concern would this proposal not resolve?", note: "State residual risk before calling the discussion settled." },
+  }),
+];

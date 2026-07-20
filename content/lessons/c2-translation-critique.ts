@@ -1,0 +1,78 @@
+import { defineCommunicationLesson, type CommunicationLessonSeed } from "@/content/lessons/define-communication-lesson";
+
+const c2Lesson = (seed: Omit<CommunicationLessonSeed, "stageId">) => defineCommunicationLesson({ ...seed, stageId: "c2" });
+
+export const c2TranslationCritiqueLessons = [
+  c2Lesson({
+    id: "c2-translation-loss", curriculumNodeId: "c2-module-translation-awareness", durationMinutes: 55,
+    skillIds: ["reading", "writing", "vocabulary", "pragmatics"], title: "Identify translation loss and gain", canDo: "Compare referential meaning, information structure, stance, rhythm, ambiguity, and cultural association across versions.",
+    input: { japanese: "『ちょっと』を単に ‘a little’ とすると、断りを予告する対人的な働きが失われる場合があります。", reading: "Rendering ちょっと simply as ‘a little’ can lose its interpersonal function of foreshadowing refusal.", note: "The lexical content survives while the turn-management and face work disappear." },
+    notice: { japanese: "指示内容　｜　語用論　｜　情報構造　｜　リズム　｜　曖昧さ　｜　連想", reading: "reference | pragmatics | information | rhythm | ambiguity | association", note: "Every translation prioritizes some dimensions and changes others." },
+    retrieve: { prompt: "What can be lost from ちょっと?", answer: "断りを予告する対人的機能", distractors: ["量の意味だけ", "すべての意味が必ず同じ"] },
+    produce: { prompt: "Explain loss in a direct refusal translation", modelAnswer: "『難しいです』を ‘It is difficult’ とだけすると、文脈上の拒否が英語読者に伝わらない可能性があります。" },
+    reflect: { japanese: "何が失われたかだけでなく、何を優先した訳か示します。", reading: "I state not only loss but the priority the translation served.", note: "A change can be a justified gain for the target task." },
+  }),
+  c2Lesson({
+    id: "c2-translation-audience", curriculumNodeId: "c2-module-translation-awareness", durationMinutes: 55,
+    skillIds: ["reading", "writing", "register", "pragmatics"], title: "Choose a translation strategy for the audience", canDo: "Balance accuracy, usability, genre, legal force, accessibility, and explanatory burden for a defined target reader.",
+    input: { japanese: "観光案内では自然な言い換えを選べますが、契約文では用語の対応と法的効果を優先し、必要なら注記します。", reading: "Tourism copy permits natural reformulation; contracts prioritize terminological correspondence and legal effect, with notes when needed.", note: "Strategy follows document function and consequence." },
+    notice: { japanese: "読者　｜　目的　｜　ジャンル　｜　誤解のコスト　｜　注記可能性", reading: "audience | purpose | genre | error cost | annotation", note: "‘Literal’ and ‘free’ are insufficient strategy descriptions." },
+    retrieve: { prompt: "What has priority in a contract?", answer: "用語対応と法的効果", distractors: ["観光的な自然さだけ", "説明を全部省くこと"] },
+    produce: { prompt: "Choose strategy for an emergency notice", modelAnswer: "緊急案内では語順の再現より、対象者が直ちに行動できる明確さと公式用語を優先します。" },
+    reflect: { japanese: "訳文が誰に何をさせる文書かを先に定義します。", reading: "I define what the translation must enable for whom.", note: "Use qualified legal or domain review when consequences are material." },
+  }),
+  c2Lesson({
+    id: "c2-translation-ambiguity", curriculumNodeId: "c2-module-translation-awareness", durationMinutes: 55,
+    skillIds: ["reading", "writing", "vocabulary", "grammar"], title: "Manage ambiguity transparently", canDo: "Preserve, resolve, or annotate ambiguity according to purpose and explain the tradeoff to the client or reader.",
+    input: { japanese: "原文の主語が意図的に不明なら文学訳では残せますが、安全手順では責任者を確認して明示する必要があります。", reading: "If subject omission is deliberate, literary translation may preserve it; safety instructions require confirming and naming the responsible actor.", note: "The same ambiguity has aesthetic value in one genre and operational danger in another." },
+    notice: { japanese: "曖昧さの種類　｜　意図性　｜　ジャンル機能　｜　解消の権限　｜　注記", reading: "ambiguity type | intentionality | genre function | authority to resolve | note", note: "A translator should not silently invent certainty they are not authorized to establish." },
+    retrieve: { prompt: "When should the actor be clarified?", answer: "安全手順で行動責任が必要なとき", distractors: ["文学的曖昧さを楽しむとき", "常に主語を推測するとき"] },
+    produce: { prompt: "Flag an unresolved referent", modelAnswer: "『それ』の指示先は二通り読めます。手順に影響するため、発行者に確認するまで暫定注記を付けます。" },
+    reflect: { japanese: "解釈を選んだ場所を、必要に応じて可視化します。", reading: "I make consequential interpretive choices visible.", note: "Preserve a query trail." },
+  }),
+  c2Lesson({
+    id: "c2-translation-review", curriculumNodeId: "c2-module-translation-awareness", durationMinutes: 55,
+    skillIds: ["reading", "writing", "interaction", "register"], title: "Review a translation by consequence", canDo: "Evaluate target-language accuracy, function, consistency, inclusivity, field validity, and risk rather than stylistic preference alone.",
+    input: { japanese: "自然さは高いですが、『推奨』が『義務』と訳され、受け手の行動を変えてしまいます。ここは重大な機能上の誤りです。", reading: "The text is natural, but ‘recommended’ became ‘required,’ changing recipient action. This is a major functional error.", note: "Severity derives from the changed obligation, not surface fluency." },
+    notice: { japanese: "意味　｜　機能　｜　用語一貫性　｜　分野妥当性　｜　アクセシビリティ　｜　重大度", reading: "meaning | function | consistency | domain validity | accessibility | severity", note: "Separate mandatory corrections from optional style preferences." },
+    retrieve: { prompt: "Why is the error major?", answer: "推奨を義務に変え行動を変えるから", distractors: ["文章が自然だから", "長さが違うから"] },
+    produce: { prompt: "Mark a preference rather than an error", modelAnswer: "意味と機能は正確です。この語順変更は読みやすさの提案で、必須修正ではありません。" },
+    reflect: { japanese: "自分の好みを、誤訳の判定にしません。", reading: "I do not label my stylistic preference as mistranslation.", note: "Use field review for specialized consequences." },
+  }),
+  c2Lesson({
+    id: "c2-critique-claim", curriculumNodeId: "c2-module-cultural-critique", durationMinutes: 53,
+    skillIds: ["reading", "speaking", "interaction", "pragmatics"], title: "Interrogate a broad cultural claim", canDo: "Identify category, evidence, comparison baseline, internal variation, historical conditions, and practical consequence in a cultural assertion.",
+    input: { japanese: "『日本人は曖昧だ』という主張は、誰を対象に、どの場面を、何と比較し、どのデータで述べているのでしょうか。", reading: "For ‘Japanese people are ambiguous,’ who is included, in which settings, compared with what, and based on which data?", note: "The questions turn an essentialist generalization into testable, bounded claims." },
+    notice: { japanese: "集団カテゴリー　｜　場面　｜　比較基準　｜　証拠　｜　内部差　｜　利害", reading: "category | setting | baseline | evidence | variation | stakes", note: "Cultural explanation should not become a shortcut for interpreting every individual." },
+    retrieve: { prompt: "What makes the claim testable?", answer: "対象・場面・比較・証拠を限定する", distractors: ["国民性として固定する", "例外を無視する"] },
+    produce: { prompt: "Bound a claim about meeting silence", modelAnswer: "この組織の正式会議では沈黙が異論を示す場合がありますが、他の場面や組織にも同じとは限りません。" },
+    reflect: { japanese: "文化を説明に使う前に、制度・役割・個人差を調べます。", reading: "Before invoking culture, I examine institution, role, and individual variation.", note: "Keep conclusions proportional to evidence." },
+  }),
+  c2Lesson({
+    id: "c2-critique-history", curriculumNodeId: "c2-module-cultural-critique", durationMinutes: 53,
+    skillIds: ["reading", "speaking", "kanji", "pragmatics"], title: "Historicize a cultural explanation", canDo: "Connect a present practice to institutions, policy, media, economy, and contestation without treating its current form as timeless.",
+    input: { japanese: "現在『伝統』と呼ばれる形式も、近代の制度化や観光政策によって標準化された部分があります。", reading: "Forms now called ‘tradition’ may have been standardized through modern institutions and tourism policy.", note: "Historicization explains production and change without declaring the practice inauthentic." },
+    notice: { japanese: "いつ　｜　誰が　｜　どの制度で　｜　何が標準化　｜　誰が異議を唱えたか", reading: "when | actors | institution | standardization | contestation", note: "Constructed histories can still carry real meaning for participants." },
+    retrieve: { prompt: "What may have shaped the present form?", answer: "近代の制度化と観光政策", distractors: ["永遠に変わらない本質", "歴史が存在しないこと"] },
+    produce: { prompt: "Historicize a workplace norm", modelAnswer: "現在の慣行は長年不変なのではなく、1990年代の雇用制度とその後の改革で形が変わっています。" },
+    reflect: { japanese: "起源を示すことを、参加者の意味を否定する道具にしません。", reading: "I do not use origins to invalidate participants’ meanings.", note: "Include contested and marginalized histories." },
+  }),
+  c2Lesson({
+    id: "c2-critique-position", curriculumNodeId: "c2-module-cultural-critique", durationMinutes: 52,
+    skillIds: ["speaking", "writing", "interaction", "pragmatics"], title: "Locate your own interpretive position", canDo: "State how language background, institutional role, access, interest, and prior categories shape an interpretation.",
+    input: { japanese: "私は管理側の資料にアクセスしやすく、現場の非公式な経験を十分に見ていません。この偏りを前提に解釈を限定します。", reading: "I have easier access to management records and insufficient view of informal frontline experience, so I bound my interpretation accordingly.", note: "Positionality identifies an evidence pathway and blind spot rather than performing generic humility." },
+    notice: { japanese: "アクセス　｜　役割　｜　使うカテゴリー　｜　得る利益　｜　見えない経験", reading: "access | role | categories | benefit | unseen experience", note: "Reflexivity improves method; it does not make all claims merely subjective." },
+    retrieve: { prompt: "What is the blind spot?", answer: "現場の非公式な経験", distractors: ["管理資料へのアクセス", "解釈を限定すること"] },
+    produce: { prompt: "State a language-based blind spot", modelAnswer: "標準語の公開資料を中心に読んでいるため、方言で語られる経験を過小評価している可能性があります。" },
+    reflect: { japanese: "自分の位置を告白で終わらせず、資料選択を変えます。", reading: "I use positionality to change evidence gathering, not as confession alone.", note: "Seek correction without transferring interpretive labor unfairly." },
+  }),
+  c2Lesson({
+    id: "c2-critique-update", curriculumNodeId: "c2-module-cultural-critique", durationMinutes: 52,
+    skillIds: ["reading", "speaking", "interaction", "pragmatics"], title: "Revise a cultural model publicly", canDo: "Explain what evidence changed, which part of a model is withdrawn, what remains useful, and how future interaction changes.",
+    input: { japanese: "以前は地域差と説明しましたが、当事者の記録から制度上の役割差が中心だと分かりました。地域一般への説明は撤回します。", reading: "I previously explained it as regional difference, but participant records show institutional role is central. I withdraw the regional generalization.", note: "The revision names both new evidence and the exact scope being withdrawn." },
+    notice: { japanese: "旧モデル　｜　反証　｜　撤回する範囲　｜　残る説明力　｜　行動の変更", reading: "old model | counterevidence | withdrawn scope | retained value | changed action", note: "Self-correction is expert competence, not failure to maintain authority." },
+    retrieve: { prompt: "What explanation is withdrawn?", answer: "地域一般への説明", distractors: ["制度上の役割差", "当事者の記録"] },
+    produce: { prompt: "Update a gendered interpretation", modelAnswer: "性別による差と考えていましたが、職位を分けると差は小さくなります。以前の説明を修正し、職位の影響を検討します。" },
+    reflect: { japanese: "誤ったモデルで影響を受けた場にも、訂正を届けます。", reading: "I bring the correction to settings affected by the old model.", note: "Document what evidence would prompt further revision." },
+  }),
+];

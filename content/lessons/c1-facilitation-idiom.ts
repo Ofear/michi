@@ -1,0 +1,78 @@
+import { defineCommunicationLesson, type CommunicationLessonSeed } from "@/content/lessons/define-communication-lesson";
+
+const c1Lesson = (seed: Omit<CommunicationLessonSeed, "stageId">) => defineCommunicationLesson({ ...seed, stageId: "c1" });
+
+export const c1FacilitationIdiomLessons = [
+  c1Lesson({
+    id: "c1-facilitation-frame", curriculumNodeId: "c1-module-facilitation", durationMinutes: 50,
+    skillIds: ["listening", "speaking", "interaction", "pragmatics"], title: "Frame a complex group task", canDo: "Establish purpose, authority, decision rule, constraints, roles, and psychological permission to disagree.",
+    input: { japanese: "今日は推奨案を一つ選びます。最終判断は部長ですが、重大な懸念は結論前に明示してください。", reading: "Today we select one recommendation. The director decides, but material concerns must be stated before the conclusion.", note: "The frame distinguishes advisory participation from decision authority and legitimizes dissent." },
+    notice: { japanese: "目的　｜　決定者　｜　決め方　｜　制約　｜　異論の出し方", reading: "purpose | authority | decision rule | constraints | dissent process", note: "Participation is not meaningful when people do not know how input affects the decision." },
+    retrieve: { prompt: "Who makes the final decision?", answer: "部長", distractors: ["発言した全員", "司会者だけ"] },
+    produce: { prompt: "Open a meeting that will produce advice, not a decision", modelAnswer: "本日は三案を評価し、役員会への推奨を作ります。決定そのものは来週の役員会です。" },
+    reflect: { japanese: "参加者に期待する責任と、与えられた権限を一致させます。", reading: "I align participant responsibility with actual authority.", note: "Restate the frame if scope changes." },
+  }),
+  c1Lesson({
+    id: "c1-facilitation-balance", curriculumNodeId: "c1-module-facilitation", durationMinutes: 50,
+    skillIds: ["listening", "speaking", "interaction", "register"], title: "Balance participation without tokenizing", canDo: "Invite missing expertise, limit dominance, and create multiple contribution routes while preserving voluntary participation.",
+    input: { japanese: "ここまで運用側の意見が中心でした。利用者対応の視点から、まだ出ていないリスクはありますか。", reading: "So far we have mostly heard operations. From user support, are there risks not yet raised?", note: "The invitation asks for relevant expertise rather than putting one individual on display." },
+    notice: { japanese: "発言量　｜　必要な専門性　｜　役割上の力　｜　口頭以外の参加", reading: "airtime | needed expertise | role power | nonverbal contribution", note: "Equal airtime is not always the same as equitable influence." },
+    retrieve: { prompt: "Whose perspective is requested?", answer: "利用者対応", distractors: ["運用側の同じ意見", "会議外の無関係な人"] },
+    produce: { prompt: "Pause a dominant speaker and invite evidence", modelAnswer: "重要な点です。一度ここで区切り、まだ発言していない方から、この前提を変えるデータがあるか伺います。" },
+    reflect: { japanese: "発言を求めることが負担や危険にならないか考えます。", reading: "I consider whether inviting speech creates burden or risk.", note: "Offer written or later input when appropriate." },
+  }),
+  c1Lesson({
+    id: "c1-facilitation-conflict", curriculumNodeId: "c1-module-facilitation", durationMinutes: 50,
+    skillIds: ["listening", "speaking", "interaction", "pragmatics"], title: "Reframe conflict into testable differences", canDo: "Separate identity or motive claims from differences in facts, criteria, interests, and risk tolerance.",
+    input: { japanese: "『現場を理解していない』という評価ではなく、どの前提が実態と違うのか具体的に分けましょう。", reading: "Rather than ‘doesn’t understand the field,’ let’s identify which assumptions differ from actual conditions.", note: "The facilitator redirects a personal attribution toward claims that can be examined." },
+    notice: { japanese: "人物への評価　→　前提　｜　証拠　｜　基準　｜　影響", reading: "person judgment → assumption | evidence | criteria | impact", note: "Reframing must not neutralize reports of genuine misconduct or harm." },
+    retrieve: { prompt: "What should replace the personal judgment?", answer: "実態と違う具体的な前提", distractors: ["より強い人物批判", "問題を完全に無視する"] },
+    produce: { prompt: "Reframe ‘they do not care about quality’", modelAnswer: "品質を軽視しているというより、許容できる不具合率の基準が違う可能性があります。基準を確認しましょう。" },
+    reflect: { japanese: "安全や倫理の問題を、単なる意見差に縮小しません。", reading: "I do not reduce safety or ethics concerns to mere differences of opinion.", note: "Use the appropriate escalation path when required." },
+  }),
+  c1Lesson({
+    id: "c1-facilitation-converge", curriculumNodeId: "c1-module-facilitation", durationMinutes: 50,
+    skillIds: ["listening", "speaking", "interaction", "register"], title: "Move a group toward a legitimate decision", canDo: "Test convergence, state unresolved dissent, apply the agreed decision rule, and close with review conditions.",
+    input: { japanese: "A案を支持する意見が多い一方、安全確認への異論が残っています。確認完了を条件にA案を推奨することで合意できますか。", reading: "Most support A, while a safety objection remains. Can we agree to recommend A conditional on completing the safety check?", note: "The convergence proposal incorporates rather than erases the unresolved concern." },
+    notice: { japanese: "一致点　｜　残る異論　｜　条件　｜　決定ルール　｜　見直し", reading: "agreement | remaining dissent | condition | decision rule | review", note: "Silence is not automatically consent; use the group’s declared method." },
+    retrieve: { prompt: "What condition is attached to A?", answer: "安全確認の完了", distractors: ["異論を記録しない", "無条件で即時実施"] },
+    produce: { prompt: "Close by majority while recording dissent", modelAnswer: "多数決でB案とします。費用リスクへの反対意見は記録し、三か月後の見直し条件に含めます。" },
+    reflect: { japanese: "決める速さだけでなく、手続きの正当性を守ります。", reading: "I protect procedural legitimacy, not only decision speed.", note: "Explain how dissent can trigger review." },
+  }),
+  c1Lesson({
+    id: "c1-idiom-context", curriculumNodeId: "c1-module-idiom-humor", durationMinutes: 45,
+    skillIds: ["listening", "reading", "vocabulary", "pragmatics"], title: "Infer an idiom from discourse context", canDo: "Use collocation, contrast, genre, and consequence to infer a figurative meaning and its stance.",
+    input: { japanese: "計画は順調だったが、最後の承認で水を差され、実施が延期された。", reading: "The plan was going well, but the final approval ‘poured water on it,’ delaying implementation.", note: "Outcome and contrast show that 水を差す means disrupting momentum, not literally adding water." },
+    notice: { japanese: "文字どおりの意味　｜　共起する語　｜　結果　｜　話者の評価", reading: "literal meaning | collocation | result | speaker evaluation", note: "Knowing a dictionary gloss is insufficient without register and stance." },
+    retrieve: { prompt: "What does 水を差す mean here?", answer: "順調な流れを妨げる", distractors: ["飲み物を用意する", "計画を詳しく説明する"] },
+    produce: { prompt: "Paraphrase the idiom without using it", modelAnswer: "最後の承認で、それまでの順調な進行が止まりました。" },
+    reflect: { japanese: "自分で使う前に、誰が誰に使える表現か確認します。", reading: "Before using it, I check who can say it to whom.", note: "Recognition range should exceed production range." },
+  }),
+  c1Lesson({
+    id: "c1-idiom-humor-alignment", curriculumNodeId: "c1-module-idiom-humor", durationMinutes: 45,
+    skillIds: ["listening", "speaking", "interaction", "pragmatics"], title: "Read humor as an alignment move", canDo: "Determine whether humor invites solidarity, softens critique, manages embarrassment, or excludes someone.",
+    input: { japanese: "また資料が増えましたね。これで週末の予定も決まりました。", reading: "More documents again. Well, that settles our weekend plans.", note: "In context, the joke can build shared frustration while indirectly criticizing workload." },
+    notice: { japanese: "誰と笑う　｜　誰について笑う　｜　直前の緊張　｜　発言後の行動", reading: "laugh with whom | about whom | prior tension | action after joke", note: "Shared laughter does not prove everyone experienced the joke as safe." },
+    retrieve: { prompt: "What may the joke criticize?", answer: "週末まで及ぶ資料作業", distractors: ["週末の旅行計画", "資料が少なすぎること"] },
+    produce: { prompt: "Acknowledge the workload without escalating the joke", modelAnswer: "確かに量が多いですね。優先順位を確認して、週末作業を避けられるか相談しましょう。" },
+    reflect: { japanese: "笑いに合わせる前に、誰かを犠牲にしていないか見ます。", reading: "Before joining laughter, I check whether it comes at someone’s expense.", note: "Choose a neutral repair when group safety is unclear." },
+  }),
+  c1Lesson({
+    id: "c1-idiom-reference", curriculumNodeId: "c1-module-idiom-humor", durationMinutes: 45,
+    skillIds: ["listening", "reading", "interaction", "vocabulary"], title: "Resolve a cultural reference responsibly", canDo: "Identify the minimum shared reference needed for meaning and ask for context without demanding a full cultural lesson.",
+    input: { japanese: "今の『浦島太郎みたい』というのは、久しぶりに戻って状況が分からないという意味ですか。", reading: "Does ‘like Urashima Tarō’ mean returning after a long time and not understanding what changed?", note: "The learner proposes the interaction-relevant meaning and leaves room for correction." },
+    notice: { japanese: "元の物語　｜　今の場面との対応　｜　話者の評価　｜　必要な背景", reading: "source story | mapping to present | speaker stance | needed background", note: "References have multiple uses; do not reduce a whole work to one fixed code." },
+    retrieve: { prompt: "What meaning is proposed here?", answer: "久しぶりに戻り変化についていけない", distractors: ["海へ旅行したい", "物語を暗記している"] },
+    produce: { prompt: "Ask what part of a reference matters", modelAnswer: "その作品を知らないのですが、今の話ではどの点が似ているんですか。" },
+    reflect: { japanese: "背景知識の不足を隠さず、会話に必要な範囲を聞きます。", reading: "I state the gap and ask for only the context needed in this exchange.", note: "Do not repeat a reference whose implications remain unclear." },
+  }),
+  c1Lesson({
+    id: "c1-idiom-production", curriculumNodeId: "c1-module-idiom-humor", durationMinutes: 45,
+    skillIds: ["speaking", "interaction", "register", "pragmatics"], title: "Use figurative language with controlled risk", canDo: "Select, paraphrase, or avoid an idiom based on audience, relationship, genre, and potential ambiguity.",
+    input: { japanese: "社内の親しい相手なら『話が振り出しに戻った』と言えますが、正式報告では『合意前の状態に戻った』と書きます。", reading: "With a close colleague I might say ‘back to square one’; in a formal report I write ‘returned to the pre-agreement state.’", note: "The same situation is encoded figuratively or explicitly according to audience and record function." },
+    notice: { japanese: "共有度　｜　関係　｜　記録性　｜　誤解のコスト　｜　言い換え", reading: "shared knowledge | relationship | permanence | cost of ambiguity | paraphrase", note: "Advanced control includes choosing not to display an idiom." },
+    retrieve: { prompt: "Which form fits a formal record?", answer: "合意前の状態に戻った", distractors: ["振り出しに戻っただけ", "何も書かない"] },
+    produce: { prompt: "Paraphrase 腹を割って話す for a formal setting", modelAnswer: "前提と懸念を率直に共有し、解決策を検討します。" },
+    reflect: { japanese: "自然さより、相手に安全に伝わることを優先します。", reading: "I prioritize safe comprehension over sounding impressively native.", note: "Use tested expressions within your productive range." },
+  }),
+];

@@ -3,6 +3,7 @@ import { goalPathElectives, sharedSyllabus, type SyllabusModule } from "@/conten
 
 type StageBlueprint = {
   id: CurriculumNode["stageId"];
+  assessmentId: string;
   title: string;
   foundation: string;
   interaction: string;
@@ -14,6 +15,7 @@ type StageBlueprint = {
 const stageBlueprints: StageBlueprint[] = [
   {
     id: "a0",
+    assessmentId: "a0-first-interaction-v1",
     title: "First sounds",
     foundation: "Build a stable sound, kana, greeting, and repair foundation.",
     interaction: "Begin a polite exchange and identify yourself.",
@@ -23,6 +25,7 @@ const stageBlueprints: StageBlueprint[] = [
   },
   {
     id: "a1",
+    assessmentId: "assessment-a1",
     title: "Essential encounters",
     foundation: "Use core sentence patterns, counters, and survival vocabulary.",
     interaction: "Ask and answer short questions with polite forms.",
@@ -32,6 +35,7 @@ const stageBlueprints: StageBlueprint[] = [
   },
   {
     id: "a2",
+    assessmentId: "assessment-a2",
     title: "Everyday survival",
     foundation: "Connect clauses, describe needs, and understand common public information.",
     interaction: "Maintain short exchanges beyond memorized phrases.",
@@ -41,6 +45,7 @@ const stageBlueprints: StageBlueprint[] = [
   },
   {
     id: "b1",
+    assessmentId: "japan-interaction-ready-v1",
     title: "Independent interaction",
     foundation: "Narrate experience, explain reasons, and understand everyday connected speech.",
     interaction: "Sustain unscripted conversation and negotiate meaning.",
@@ -50,6 +55,7 @@ const stageBlueprints: StageBlueprint[] = [
   },
   {
     id: "b2",
+    assessmentId: "assessment-b2",
     title: "Comfort and nuance",
     foundation: "Understand detailed argument and express a supported position.",
     interaction: "Shift register and participate comfortably with native speakers.",
@@ -59,6 +65,7 @@ const stageBlueprints: StageBlueprint[] = [
   },
   {
     id: "c1",
+    assessmentId: "assessment-c1",
     title: "Professional range",
     foundation: "Interpret implicit meaning and organize complex professional language.",
     interaction: "Present, negotiate, mentor, and repair subtle misalignment.",
@@ -68,6 +75,7 @@ const stageBlueprints: StageBlueprint[] = [
   },
   {
     id: "c2",
+    assessmentId: "assessment-c2",
     title: "Expert flexibility",
     foundation: "Synthesize dense language and control fine shades of meaning.",
     interaction: "Adapt precisely across specialist, cultural, and high-stakes contexts.",
@@ -116,7 +124,7 @@ const stageNodes = stageBlueprints.flatMap((stage) => [
     stage.id === "b1" || stage.id === "c2" ? "human-evaluation" : "assessment",
     stage.assessment,
     stage.skills,
-    { durationMinutes: stage.id === "b1" ? 45 : 30, assessmentId: `assessment-${stage.id}` },
+    { durationMinutes: stage.id === "b1" ? 45 : 30, assessmentId: stage.assessmentId },
   ),
 ]);
 
@@ -175,7 +183,7 @@ function pathNodeIds(pathId: string): string[] {
 export const canonicalCurriculum = curriculumVersionSchema.parse({
   id: "michi-japanese-canonical",
   version: "1.0.0",
-  status: "published",
+  status: "draft",
   requiredLocales: ["en"],
   entryNodeIds: ["a0-foundation"],
   nodes,

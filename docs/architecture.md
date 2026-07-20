@@ -98,15 +98,16 @@ The web platform stays a modular monolith: profile, curriculum, lessons, selecti
 ## Deployable units
 
 1. **Cloudflare web application** — server-rendered route shells, learner client islands, APIs, localization, authoring, identity, D1, R2, and PWA assets.
-2. **Background worker boundary** — review generation, imports, graph simulation, notification, reporting, retention deletion, and model evaluation jobs. Jobs consume idempotent records and never mutate published curriculum content.
-3. **LiveKit deployment** — rooms, TURN, WebRTC media, browser SDK connectivity, and the token boundary.
-4. **Voice agent deployment** — VAD, turn detection, STT, tutor policy, TTS, pronunciation, transcript events, and provider telemetry through replaceable adapters.
+2. **Background worker boundary (partially deployed)** — scheduled audio-retention deletion is active in the web Worker; review generation, imports, graph simulation, notification, reporting, and model evaluation jobs remain planned. Jobs consume idempotent records and never mutate published curriculum content.
+3. **LiveKit deployment (interfaces implemented; service configuration pending)** — rooms, TURN, WebRTC media, browser SDK connectivity, and the token boundary.
+4. **Voice agent deployment (not deployed)** — VAD, turn detection, STT, tutor policy, TTS, pronunciation, transcript events, and provider telemetry through replaceable adapters.
 
 ## Request flow
 
 ```text
 Browser/PWA
   ├─ server-rendered web routes
+  ├─ /api/learner ── server-authoritative plan, mastery, reviews, and next activity
   ├─ protected JSON APIs ── identity headers ── authorization grants
   ├─ Dexie outbox ── idempotency key ── learner_events in D1
   ├─ consented audio ── R2 object + D1 retention metadata
@@ -125,6 +126,7 @@ D1
 
 - Product navigation, locales, thresholds, privacy limits, and storage keys come from validated configuration.
 - Curriculum, practice, Japanese presentation, assessment, and messages come from typed content repositories.
+- Authenticated learner state is read during SSR with its validated pinned curriculum graph so returning learners do not see anonymous/demo progress, canonical-version substitutions, or an onboarding flash.
 - Japanese text can render kana, furigana, kanji, or romaji without duplicating a lesson.
 - Logical CSS properties support LTR and RTL from the same layout.
 - LiveKit, FSRS, Dexie, and model clients are dynamically imported so the first learner screen does not download optional capability code.
@@ -137,8 +139,8 @@ D1
 |---|---|---|
 | Route/worker | TLS-edge headers, CSP, HSTS, correlation, SSR, request routing | Learning policy |
 | Identity/authorization | Platform identity, server-side author/publisher/assessor grants | Client UI visibility |
-| Curriculum | Immutable graphs, paths, validation, publish/retire, bounded audited migration | Learner event mutation |
-| Learning | Append-only attempts, mastery evidence, next-activity choice, FSRS cards | Final human certification |
+| Curriculum | Immutable graph-plus-lesson packages, paths, validation, publish/retire, bounded audited migration | Learner event mutation |
+| Learning | Append-only attempts, derived mastery, next-activity choice, persisted FSRS cards, SSR learner snapshot | Final human certification |
 | Assessment | Evidence completeness, review queue, assessor decision | Autonomous certificate awards |
 | Media | Consent version, type/size limits, R2 ownership, retention, derived deletion | Provider credentials in browsers |
 | Voice | LiveKit session, provider adapters, transcripts, fallbacks, stage telemetry | Curriculum truth or authorization grants |
@@ -152,9 +154,13 @@ D1
 - Promote one immutable artifact through environments. Apply schema migrations once, publish curriculum separately, and move pinned learners only through audited bounded batches.
 - Missing LiveKit/provider configuration returns deterministic conversation; missing device storage never blocks the core lesson.
 
+## Current implementation boundary
+
+The Cloudflare web application, D1/R2 bindings, PWA, complete planned A0–C2 draft lessons/scenarios/assessments, stage-bound learner assessment evidence, assessor queue/rubric workspace, schema-backed Studio graph and localized lesson-body editing, persisted/reopenable graph-plus-lesson packages, pinned-version learner lesson loading/event validation, protected APIs, scheduled audio retention, isolated restore/rollback evidence, and the LiveKit session boundary are implemented. Release validation reports zero missing runnable coverage and blocks all 379 unreviewed items. Non-retention background jobs, the deployed voice agent, qualified content review, hosted assessor validation, structured scenario/assessment Studio controls, and production Core Web Vitals remain active.
+
 ## Data invariants
 
-- Published curriculum versions are immutable; learners remain pinned until an explicit validated migration.
+- Published curriculum packages are immutable; learners load graph and lesson records by their pinned version until an explicit validated migration.
 - Offline and provider retries reuse idempotency keys.
 - Client state is never an authorization source.
 - Audio objects and every derived key share deletion and retention metadata.

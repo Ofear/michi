@@ -12,6 +12,7 @@ export const learnerProfiles = sqliteTable("learner_profiles", {
   interfaceLocale: text("interface_locale").notNull().default("en"),
   explanationLocale: text("explanation_locale").notNull().default("en"),
   activePathId: text("active_path_id").notNull().default("daily-life"),
+  placementStageId: text("placement_stage_id").notNull().default("a0"),
   curriculumVersionId: text("curriculum_version_id").notNull(),
   dailyMinutes: integer("daily_minutes").notNull().default(20),
   preferencesJson: text("preferences_json", { mode: "json" }).notNull().$type<Record<string, unknown>>().default({}),

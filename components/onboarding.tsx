@@ -1,34 +1,51 @@
 "use client";
 
 import { Check, ChevronLeft, ChevronRight, Languages, Target } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useState } from "react";
+import { useExplanationLocale } from "@/components/explanation-locale-provider";
+import { japaneseDisplayModes, useJapaneseDisplay } from "@/components/japanese-display";
 import { useLocale, useMichiTranslation } from "@/components/locale-provider";
 import { productConfig } from "@/config/product";
-import { canonicalCurriculum } from "@/content/curriculum-graph";
+import type { CurriculumVersion } from "@/domain/curriculum";
 import type { LearningPlan } from "@/domain/types";
 
-const experienceOptions = [
-  { id: "none", labelKey: "onboarding.noExperience", placementStage: "a0" },
-  { id: "some", labelKey: "onboarding.someExperience", placementStage: "a0" },
-  { id: "conversation", labelKey: "onboarding.conversationExperience", placementStage: "a1" },
-] as const;
+const onboardingSteps = ["intro", "interface", "explanation", "display", "goal", "experience", "result"] as const;
 
-export function Onboarding({ onClose, onComplete }: { onClose: () => void; onComplete: (result: LearningPlan) => void }) {
+export function Onboarding({
+  initialPlan,
+  curriculum,
+  onClose,
+  onComplete,
+}: {
+  initialPlan: LearningPlan | null;
+  curriculum: CurriculumVersion;
+  onClose: () => void;
+  onComplete: (result: LearningPlan) => void;
+}) {
   const t = useMichiTranslation();
   const { locale, setLocale } = useLocale();
-  const reduceMotion = useReducedMotion();
+  const { explanationLocale, setExplanationLocale } = useExplanationLocale();
+  const { mode, setMode } = useJapaneseDisplay();
+  const initialPathId = initialPlan && curriculum.paths.some((path) => path.id === initialPlan.activePathId)
+    ? initialPlan.activePathId
+    : curriculum.paths[0].id;
   const [step, setStep] = useState(0);
-  const [pathId, setPathId] = useState(canonicalCurriculum.paths[0].id);
-  const [experience, setExperience] = useState<(typeof experienceOptions)[number]>(experienceOptions[0]);
-  const [dailyMinutes, setDailyMinutes] = useState(productConfig.learningPolicy.defaultDailyMinutes);
-  const totalSteps = 5;
+  const [pathId, setPathId] = useState(initialPathId);
+  const [experience, setExperience] = useState(() => productConfig.onboarding.experienceOptions.find(
+    (option) => option.placementStageId === initialPlan?.placementStageId,
+  ) ?? productConfig.onboarding.experienceOptions[0]);
+  const [dailyMinutes, setDailyMinutes] = useState(initialPlan?.dailyMinutes ?? productConfig.learningPolicy.defaultDailyMinutes);
+  const totalSteps = onboardingSteps.length;
+  const activeStep = onboardingSteps[step];
 
   const complete = () => {
     onComplete({
       interfaceLocale: locale,
+      explanationLocale,
+      japaneseDisplayMode: mode,
       activePathId: pathId,
-      placementStageId: experience.placementStage,
+      placementStageId: experience.placementStageId,
       dailyMinutes,
     });
   };
@@ -37,7 +54,7 @@ export function Onboarding({ onClose, onComplete }: { onClose: () => void; onCom
     <div className="lesson-overlay" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
       <motion.section
         className="onboarding-dialog"
-        initial={reduceMotion ? false : { opacity: 0, scale: 0.98, y: 12 }}
+        initial={false}
         animate={{ opacity: 1, scale: 1, y: 0 }}
       >
         <header className="onboarding-header">
@@ -49,17 +66,23 @@ export function Onboarding({ onClose, onComplete }: { onClose: () => void; onCom
         </div>
 
         <div className="onboarding-body">
-          {step === 0 ? <><Target className="onboarding-symbol" aria-hidden="true" /><p className="onboarding-intro">{t("onboarding.intro")}</p></> : null}
-          {step === 1 ? <ChoiceStep title={t("onboarding.languageTitle")} icon={<Languages aria-hidden="true" />}>
+          {activeStep === "intro" ? <><Target className="onboarding-symbol" aria-hidden="true" /><p className="onboarding-intro">{t("onboarding.intro")}</p></> : null}
+          {activeStep === "interface" ? <ChoiceStep title={t("onboarding.languageTitle")} icon={<Languages aria-hidden="true" />}>
             {productConfig.locales.map((candidate) => <ChoiceButton selected={locale === candidate.id} label={candidate.nativeLabel} onClick={() => setLocale(candidate.id)} key={candidate.id} />)}
           </ChoiceStep> : null}
-          {step === 2 ? <ChoiceStep title={t("onboarding.goalTitle")} icon={<Target aria-hidden="true" />}>
-            {canonicalCurriculum.paths.map((path) => <ChoiceButton selected={pathId === path.id} label={path.label} onClick={() => setPathId(path.id)} key={path.id} />)}
+          {activeStep === "explanation" ? <ChoiceStep title={t("views.explanationLabel")} icon={<Languages aria-hidden="true" />}>
+            {productConfig.locales.map((candidate) => <ChoiceButton selected={explanationLocale === candidate.id} label={candidate.nativeLabel} onClick={() => setExplanationLocale(candidate.id)} key={candidate.id} />)}
           </ChoiceStep> : null}
-          {step === 3 ? <ChoiceStep title={t("onboarding.experienceTitle")}>
-            {experienceOptions.map((option) => <ChoiceButton selected={experience.id === option.id} label={t(option.labelKey)} onClick={() => setExperience(option)} key={option.id} />)}
+          {activeStep === "display" ? <ChoiceStep title={t("views.displayLabel")}>
+            {japaneseDisplayModes.map((displayMode) => <ChoiceButton selected={mode === displayMode} label={t(`views.display${displayMode[0].toUpperCase()}${displayMode.slice(1)}`)} onClick={() => setMode(displayMode)} key={displayMode} />)}
           </ChoiceStep> : null}
-          {step === 4 ? <div className="onboarding-result"><div className="completion-mark"><Check aria-hidden="true" /></div><h3>{t("onboarding.resultTitle")}</h3><p>{t("onboarding.resultBody", { stage: experience.placementStage.toUpperCase(), minutes: dailyMinutes })}</p><div className="pace-options" aria-label={t("onboarding.paceTitle")}>{productConfig.learningPolicy.dailyPaceOptions.map((minutes) => <ChoiceButton selected={dailyMinutes === minutes} label={t("common.minutes", { count: minutes })} onClick={() => setDailyMinutes(minutes)} key={minutes} />)}</div><small>{t("onboarding.paceBody")}</small></div> : null}
+          {activeStep === "goal" ? <ChoiceStep title={t("onboarding.goalTitle")} icon={<Target aria-hidden="true" />}>
+            {curriculum.paths.map((path) => <ChoiceButton selected={pathId === path.id} label={path.label} onClick={() => setPathId(path.id)} key={path.id} />)}
+          </ChoiceStep> : null}
+          {activeStep === "experience" ? <ChoiceStep title={t("onboarding.experienceTitle")}>
+            {productConfig.onboarding.experienceOptions.map((option) => <ChoiceButton selected={experience.id === option.id} label={t(option.labelKey)} onClick={() => setExperience(option)} key={option.id} />)}
+          </ChoiceStep> : null}
+          {activeStep === "result" ? <div className="onboarding-result"><div className="completion-mark"><Check aria-hidden="true" /></div><h3>{t("onboarding.resultTitle")}</h3><p>{t("onboarding.resultBody", { stage: experience.placementStageId.toUpperCase(), minutes: dailyMinutes })}</p><div className="pace-options" aria-label={t("onboarding.paceTitle")}>{productConfig.learningPolicy.dailyPaceOptions.map((minutes) => <ChoiceButton selected={dailyMinutes === minutes} label={t("common.minutes", { count: minutes })} onClick={() => setDailyMinutes(minutes)} key={minutes} />)}</div><small>{t("onboarding.paceBody")}</small></div> : null}
         </div>
 
         <footer className="onboarding-footer">

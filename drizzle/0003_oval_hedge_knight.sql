@@ -1,0 +1,1 @@
+ALTER TABLE `learner_profiles` ADD `placement_stage_id` text DEFAULT 'a0' NOT NULL;

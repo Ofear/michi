@@ -1,0 +1,78 @@
+import { defineCommunicationLesson, type CommunicationLessonSeed } from "@/content/lessons/define-communication-lesson";
+
+const b1Lesson = (seed: Omit<CommunicationLessonSeed, "stageId">) => defineCommunicationLesson({ ...seed, stageId: "b1" });
+
+export const b1RequestProblemLessons = [
+  b1Lesson({
+    id: "b1-request-background", curriculumNodeId: "b1-module-complex-requests", durationMinutes: 30,
+    skillIds: ["speaking", "interaction", "pragmatics", "grammar"], title: "Frame a multi-part request", canDo: "Give the necessary background, state the main request, and identify its deadline or constraint.",
+    input: { japanese: "予約の日を変更したいんですが、金曜日までに確認していただけますか。", reading: "I would like to change the reservation date; could you confirm it by Friday?", note: "んですが gives relevant background, the request names the action, and までに marks the response deadline." },
+    notice: { japanese: "背景　＋　お願い　＋　期限", reading: "background + request + deadline", note: "Keep optional history out of the opening so the listener can identify the task quickly." },
+    retrieve: { prompt: "Which part gives the deadline?", answer: "金曜日までに", distractors: ["予約の日", "変更したいんですが"] },
+    produce: { prompt: "Ask a property to confirm a late arrival by tomorrow", modelAnswer: "到着が遅くなるんですが、明日までに対応できるか確認していただけますか。" },
+    reflect: { japanese: "必要な情報は、予約番号と新しい日付でよろしいですか。", reading: "Are the reservation number and new date the information you need?", note: "Confirm what the other person needs rather than sending unnecessary personal data." },
+  }),
+  b1Lesson({
+    id: "b1-request-soften", curriculumNodeId: "b1-module-complex-requests", durationMinutes: 30,
+    skillIds: ["listening", "speaking", "interaction", "register"], title: "Match request form to burden", canDo: "Choose a clear request form that reflects the effort, relationship, and setting.",
+    input: { japanese: "少し待ってください。　｜　少し待ってもらえますか。　｜　少しお待ちいただけますか。", reading: "Please wait. | Could you wait? | Could I ask you to wait?", note: "All request waiting, but register and interpersonal distance differ. Greater formality does not excuse an unreasonable burden." },
+    notice: { japanese: "てください　→　てもらえますか　→　ていただけますか", reading: "direct polite → request to familiar/neutral listener → more formal request", note: "Select the simplest form appropriate to the context and keep pronunciation controlled." },
+    retrieve: { prompt: "Which form suits a formal service request?", answer: "確認していただけますか", distractors: ["確認して", "確認しろ"] },
+    produce: { prompt: "Ask a hotel politely to hold luggage after checkout", modelAnswer: "チェックアウトのあと、荷物を預かっていただけますか。" },
+    reflect: { japanese: "難しい場合は、ほかの方法でも大丈夫です。", reading: "If that is difficult, another method is also fine.", note: "Acknowledge burden and invite an alternative when the exact method is not essential." },
+  }),
+  b1Lesson({
+    id: "b1-request-negotiate", curriculumNodeId: "b1-module-complex-requests", durationMinutes: 30,
+    skillIds: ["listening", "speaking", "interaction", "pragmatics"], title: "Negotiate a workable alternative", canDo: "Respond to a declined request by clarifying the constraint and comparing alternatives.",
+    input: { japanese: "今日は変更できません。— では、明日の朝なら可能ですか。それも難しければ、オンラインでも大丈夫です。", reading: "It cannot be changed today. — Then would tomorrow morning be possible? If that is also difficult, online is fine.", note: "Accept the stated limit, offer one concrete alternative, then widen the method only if needed." },
+    notice: { japanese: "では、〜なら可能ですか　｜　それも難しければ…", reading: "then, would it be possible if… | if that is also difficult…", note: "Too many options at once increase processing load. Negotiate one dimension at a time." },
+    retrieve: { prompt: "Which turn proposes tomorrow morning after today is declined?", answer: "では、明日の朝なら可能ですか", distractors: ["今日できないのは困ります", "いつでも何でもいいです"] },
+    produce: { prompt: "Offer pickup instead of delivery", modelAnswer: "配達が難しければ、店で受け取ることはできますか。" },
+    reflect: { japanese: "一番早くできるのは、どの方法ですか。", reading: "Which method can be done soonest?", note: "Ask for a criterion that helps choose among the available alternatives." },
+  }),
+  b1Lesson({
+    id: "b1-request-boundary", curriculumNodeId: "b1-module-complex-requests", durationMinutes: 30,
+    skillIds: ["listening", "speaking", "interaction", "pragmatics"], title: "Set and respect a boundary", canDo: "Decline a favor or condition clearly, give limited context if useful, and offer only what is genuinely possible.",
+    input: { japanese: "申し訳ありませんが、今日は対応できません。明日の午後ならお手伝いできます。", reading: "I am sorry, but I cannot handle it today. I can help tomorrow afternoon.", note: "The refusal is explicit; the alternative is specific and offered only because it is feasible." },
+    notice: { japanese: "できません　｜　今回は難しいです　｜　〜ならできます", reading: "cannot | difficult this time | can if…", note: "Avoid a vague response when the other person must make a timely decision." },
+    retrieve: { prompt: "Which response sets a clear limit and feasible alternative?", answer: "今日はできませんが、明日の午後ならできます", distractors: ["ちょっと…", "たぶん何でもできます"] },
+    produce: { prompt: "Decline sharing personal contact details and offer app messaging", modelAnswer: "個人の電話番号はお伝えできませんが、アプリのメッセージなら連絡できます。" },
+    reflect: { japanese: "分かりました。では、別の方法を探します。", reading: "Understood. Then I will look for another method.", note: "Acknowledge a boundary and move on; do not treat polite wording as an invitation to keep pressing." },
+  }),
+  b1Lesson({
+    id: "b1-problem-facts", curriculumNodeId: "b1-module-problem-resolution", durationMinutes: 35,
+    skillIds: ["speaking", "interaction", "pragmatics", "vocabulary"], title: "Separate expected and actual state", canDo: "Explain a service problem with the expected result, actual result, and relevant evidence.",
+    input: { japanese: "禁煙室を予約しましたが、案内された部屋は喫煙室でした。確認メールはこちらです。", reading: "I reserved a non-smoking room, but the assigned room was a smoking room. Here is the confirmation email.", note: "State the expected condition, the mismatch, and one verifiable record without accusing a person of intent." },
+    notice: { japanese: "予約した内容　≠　実際の状態　＋　確認できるもの", reading: "booked state ≠ actual state + evidence", note: "Precise comparison helps staff locate whether the issue is inventory, data, or communication." },
+    retrieve: { prompt: "What evidence supports the booking claim?", answer: "確認メール", distractors: ["部屋の鍵", "旅行の写真"] },
+    produce: { prompt: "Report that the charged amount differs from the quoted total", modelAnswer: "確認した合計は12000円でしたが、15000円請求されています。見積もりはこちらです。" },
+    reflect: { japanese: "私の理解が違っていたら、説明していただけますか。", reading: "If my understanding was different, could you explain?", note: "Leave room for a factual correction while keeping the mismatch explicit." },
+  }),
+  b1Lesson({
+    id: "b1-problem-followup", curriculumNodeId: "b1-module-problem-resolution", durationMinutes: 35,
+    skillIds: ["listening", "speaking", "interaction", "pragmatics"], title: "Answer diagnostic follow-up", canDo: "Answer follow-up questions about timing, scope, and prior attempts without losing the main problem.",
+    input: { japanese: "いつから使えませんか。ほかのコンセントではどうですか。— 昨日の夜からで、二つ試しましたが、どちらも使えません。", reading: "Since when has it not worked? What about another outlet? — Since last night; I tried two, and neither works.", note: "Diagnostic questions narrow the problem. Answer with observable facts and what has already been tried." },
+    notice: { japanese: "いつから　｜　どこまで　｜　何を試したか", reading: "since when | how broad | what was tried", note: "Do not invent a cause. Staff need the result of tests, not a technical diagnosis." },
+    retrieve: { prompt: "Which answer reports the scope of the test?", answer: "二つ試しましたが、どちらも使えません", distractors: ["たぶん全部壊れています", "昨日はホテルでした"] },
+    produce: { prompt: "Say that the issue began this morning and restarting did not help", modelAnswer: "今朝からです。一度再起動しましたが、直りませんでした。" },
+    reflect: { japanese: "ほかに確認したほうがいいことはありますか。", reading: "Is there anything else I should check?", note: "Invite the next safe diagnostic step and follow staff guidance." },
+  }),
+  b1Lesson({
+    id: "b1-problem-solution", curriculumNodeId: "b1-module-problem-resolution", durationMinutes: 35,
+    skillIds: ["listening", "speaking", "interaction", "pragmatics"], title: "Compare proposed solutions", canDo: "Evaluate proposed remedies against the actual need and negotiate one workable solution.",
+    input: { japanese: "修理には二時間かかります。別の部屋ならすぐ用意できます。— では、同じタイプの禁煙室に変更できますか。", reading: "Repair will take two hours. Another room can be ready immediately. — Then can I change to the same room type, non-smoking?", note: "Compare time and feature constraints before accepting the faster option." },
+    notice: { japanese: "解決までの時間　｜　必要な条件　｜　追加料金", reading: "time to resolution | required condition | additional charge", note: "A remedy is not equivalent if it removes a booked or safety-relevant condition." },
+    retrieve: { prompt: "Which question preserves the required room condition?", answer: "同じタイプの禁煙室に変更できますか", distractors: ["どの部屋でもいいです", "修理は何時でしたか"] },
+    produce: { prompt: "Accept a replacement only if there is no extra charge", modelAnswer: "追加料金がかからなければ、交換をお願いします。" },
+    reflect: { japanese: "その対応はいつ完了する予定ですか。", reading: "When is that response expected to be complete?", note: "Confirm the owner and completion time before ending the exchange." },
+  }),
+  b1Lesson({
+    id: "b1-problem-confirm", curriculumNodeId: "b1-module-problem-resolution", durationMinutes: 35,
+    skillIds: ["listening", "speaking", "interaction", "writing"], title: "Close a service resolution", canDo: "Restate the agreed solution, timing, cost, and follow-up channel in a final confirmation.",
+    input: { japanese: "では、追加料金なしで禁煙室に変更して、30分以内に新しい鍵を届けていただけるんですね。", reading: "So you will change me to a non-smoking room at no extra charge and deliver the new key within thirty minutes, correct?", note: "The final repeat-back combines every condition that determines whether the problem is actually resolved." },
+    notice: { japanese: "何を　＋　いつまでに　＋　いくらで　＋　次の連絡", reading: "what + by when + at what cost + next contact", note: "If any element remains unknown, ask before accepting a vague promise." },
+    retrieve: { prompt: "Which detail confirms cost?", answer: "追加料金なし", distractors: ["禁煙室", "30分以内"] },
+    produce: { prompt: "Confirm a refund to the original payment method within one week", modelAnswer: "一週間以内に、元の支払い方法へ全額返金されるんですね。" },
+    reflect: { japanese: "確認のため、この内容をメールで送っていただけますか。", reading: "For confirmation, could you send these details by email?", note: "Request a written record when the solution is delayed, costly, or depends on another team." },
+  }),
+];

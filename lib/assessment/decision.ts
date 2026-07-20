@@ -13,7 +13,10 @@ export function decideAssessment(
   const missingTaskIds = assessment.tasks
     .filter((task) => !evidence.taskScores[task.id])
     .map((task) => task.id);
-  if (!evidence.reviewerIdentity || !evidence.reviewedAt || missingTaskIds.length > 0) {
+  if (
+    missingTaskIds.length > 0
+    || (assessment.requiresHumanReview && (!evidence.reviewerIdentity || !evidence.reviewedAt))
+  ) {
     return { status: "awaiting-human-review", overallScore: 0, failedDimensions: [], missingTaskIds };
   }
 
@@ -43,4 +46,3 @@ function average(values: number[]): number {
 function clamp(value: number): number {
   return Math.min(1, Math.max(0, value));
 }
-

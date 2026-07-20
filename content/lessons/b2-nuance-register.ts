@@ -1,0 +1,78 @@
+import { defineCommunicationLesson, type CommunicationLessonSeed } from "@/content/lessons/define-communication-lesson";
+
+const b2Lesson = (seed: Omit<CommunicationLessonSeed, "stageId">) => defineCommunicationLesson({ ...seed, stageId: "b2" });
+
+export const b2NuanceRegisterLessons = [
+  b2Lesson({
+    id: "b2-modality-certainty", curriculumNodeId: "b2-module-modality-nuance", durationMinutes: 39,
+    skillIds: ["listening", "grammar", "vocabulary", "pragmatics"], title: "Calibrate certainty", canDo: "Distinguish evidence-based expectation, possibility, assumption, and personal judgment in a detailed exchange.",
+    input: { japanese: "予定どおりなら間に合うはずですが、天候によっては遅れるかもしれません。", reading: "If things go to plan, we should make it, but depending on the weather we may be delayed.", note: "はず presents an expectation grounded in the plan; かもしれません preserves a real possibility of delay." },
+    notice: { japanese: "はずです　｜　かもしれません　｜　に違いない　｜　と思います", reading: "should be | may be | must be | I think", note: "Select a strength your evidence supports; confidence is part of the message." },
+    retrieve: { prompt: "Which form presents a real but uncertain possibility?", answer: "かもしれません", distractors: ["に違いありません", "必ずです"] },
+    produce: { prompt: "Give an expected completion with one uncertainty", modelAnswer: "確認が終われば今日中に出せるはずですが、承認が遅れる可能性もあります。" },
+    reflect: { japanese: "その見込みは、どの情報に基づいていますか。", reading: "What information is that expectation based on?", note: "Ask for evidence when the degree of certainty affects a decision." },
+  }),
+  b2Lesson({
+    id: "b2-modality-obligation", curriculumNodeId: "b2-module-modality-nuance", durationMinutes: 39,
+    skillIds: ["listening", "grammar", "interaction", "pragmatics"], title: "Separate rule, advice, and moral judgment", canDo: "Distinguish external requirement, strong advice, personal policy, and criticism.",
+    input: { japanese: "規則では提出しなければなりませんが、早めに相談したほうがいいという助言です。", reading: "The rules require submission, while consulting early is advice.", note: "なければなりません reports obligation; たほうがいい recommends; べき can sound like a normative judgment." },
+    notice: { japanese: "ことになっている　｜　なければならない　｜　たほうがいい　｜　べきだ", reading: "arranged/rule | must | should/advice | ought", note: "Name the source of obligation rather than presenting preference as policy." },
+    retrieve: { prompt: "Which form most clearly reports an established arrangement?", answer: "ことになっている", distractors: ["気がする", "かもしれない"] },
+    produce: { prompt: "Separate a required form from optional advice", modelAnswer: "申請書は出さなければなりませんが、説明資料は付けたほうがいいという程度です。" },
+    reflect: { japanese: "それは規則ですか、それとも推奨ですか。", reading: "Is that a rule or a recommendation?", note: "Clarify authority before treating guidance as mandatory." },
+  }),
+  b2Lesson({
+    id: "b2-modality-source", curriculumNodeId: "b2-module-modality-nuance", durationMinutes: 39,
+    skillIds: ["listening", "reading", "grammar", "vocabulary"], title: "Track hearsay and appearance", canDo: "Distinguish reported information, general reputation, and an inference from visible evidence.",
+    input: { japanese: "ニュースによると運休するそうです。駅はかなり混んでいるようです。", reading: "According to the news, service will be suspended. The station appears quite crowded.", note: "そうです reports a source; ようです here presents an inference from observed evidence." },
+    notice: { japanese: "降るそうだ　｜　降りそうだ　｜　降るらしい　｜　降るようだ", reading: "reportedly will rain | looks about to rain | apparently rains | seems to rain", note: "Small form differences change source and stance." },
+    retrieve: { prompt: "Which form means ‘it looks about to rain’?", answer: "雨が降りそうです", distractors: ["雨が降るそうです", "雨が降ったそうです"] },
+    produce: { prompt: "Report an official announcement and your visible inference separately", modelAnswer: "会社は再開すると発表したそうですが、現場はまだ準備中のようです。" },
+    reflect: { japanese: "その情報は、誰から聞いたものですか。", reading: "Who did that information come from?", note: "Preserve the source when passing information onward." },
+  }),
+  b2Lesson({
+    id: "b2-modality-qualification", curriculumNodeId: "b2-module-modality-nuance", durationMinutes: 38,
+    skillIds: ["listening", "speaking", "grammar", "pragmatics"], title: "Qualify a claim precisely", canDo: "Limit an overbroad claim without denying the valid part of it.",
+    input: { japanese: "便利ではありますが、すべての利用者に向いているわけではありません。", reading: "It is convenient, but that does not mean it suits every user.", note: "ではありますが concedes a point; わけではありません rejects an overgeneralized conclusion." },
+    notice: { japanese: "必ずしも〜わけではない　｜　〜とは限らない　｜　一概には言えない", reading: "not necessarily | not always | cannot generalize", note: "Qualification should identify the boundary, not create empty vagueness." },
+    retrieve: { prompt: "Which phrase means ‘not necessarily always true’?", answer: "必ずしも〜とは限らない", distractors: ["必ず〜に違いない", "全く関係ない"] },
+    produce: { prompt: "Qualify the claim that lower price means better value", modelAnswer: "安いほうが得だとは限りません。条件を比べる必要があります。" },
+    reflect: { japanese: "どの条件なら当てはまらないのでしょうか。", reading: "Under what conditions would it not apply?", note: "Turn qualification into testable boundaries." },
+  }),
+  b2Lesson({
+    id: "b2-register-relationship", curriculumNodeId: "b2-module-register-shifts", durationMinutes: 40,
+    skillIds: ["listening", "speaking", "register", "pragmatics"], title: "Shift register with relationship", canDo: "Adapt the same intent across close, neutral-polite, and formal relationships without changing its substance.",
+    input: { japanese: "ちょっと見てくれる？　｜　見てもらえますか。　｜　ご確認いただけますでしょうか。", reading: "Can you look? | Could you look? | Could I ask you to confirm?", note: "The interpersonal form shifts, but the requested action remains explicit." },
+    notice: { japanese: "相手との関係　｜　場面　｜　負担　｜　緊急性", reading: "relationship | setting | burden | urgency", note: "Register follows several factors; job title alone does not decide every choice." },
+    retrieve: { prompt: "Which request is appropriate for a formal written exchange?", answer: "ご確認いただけますでしょうか", distractors: ["見てくれる？", "見ろ"] },
+    produce: { prompt: "Ask a colleague neutrally to check one figure", modelAnswer: "この数字を確認してもらえますか。" },
+    reflect: { japanese: "形式を変えても、期限と目的は明確に伝えます。", reading: "Even when changing formality, I keep purpose and deadline clear.", note: "Politeness must not obscure operational meaning." },
+  }),
+  b2Lesson({
+    id: "b2-register-channel", curriculumNodeId: "b2-module-register-shifts", durationMinutes: 40,
+    skillIds: ["reading", "writing", "register", "interaction"], title: "Adapt across spoken and written channels", canDo: "Transform a spoken update into a concise professional message with appropriate structure.",
+    input: { japanese: "口頭：ちょっと遅れそうです。　文面：提出が予定より遅れる見込みです。理由と新しい予定を以下に共有します。", reading: "Spoken: It may be a little late. Written: Submission is expected to be delayed. I share the reason and revised schedule below.", note: "Written communication makes subject, status, reason, and next date explicit for later readers." },
+    notice: { japanese: "件名　｜　要点　｜　背景　｜　依頼／次の行動", reading: "subject | key point | context | request/next action", note: "A written register is more than replacing words with formal synonyms." },
+    retrieve: { prompt: "What must the written update add to ‘遅れそうです’?", answer: "対象、理由、新しい予定", distractors: ["感情表現だけ", "長い挨拶だけ"] },
+    produce: { prompt: "Turn a spoken cancellation into a concise written notice", modelAnswer: "本日の会議は中止となりました。新しい日程は明日までに共有します。" },
+    reflect: { japanese: "この文面だけで、受け手は次に何をすべきか分かりますか。", reading: "From this message alone, does the recipient know what to do next?", note: "Evaluate the message from the absent reader’s perspective." },
+  }),
+  b2Lesson({
+    id: "b2-register-floor", curriculumNodeId: "b2-module-register-shifts", durationMinutes: 40,
+    skillIds: ["listening", "speaking", "interaction", "register"], title: "Manage the floor across settings", canDo: "Enter, hold, yield, and redirect the floor in casual discussion and formal meetings.",
+    input: { japanese: "関連して一点よろしいでしょうか。　｜　途中ですみません、確認させてください。　｜　以上です。", reading: "May I add one related point? | Sorry to interrupt; let me confirm. | That is all.", note: "Floor markers make interaction timing visible and reduce accidental interruption." },
+    notice: { japanese: "入る　｜　保つ　｜　遮る　｜　譲る", reading: "enter | hold | interrupt | yield", note: "Urgency and setting affect how directly an interruption should be signaled." },
+    retrieve: { prompt: "Which phrase explicitly yields the floor?", answer: "以上です", distractors: ["一点よろしいですか", "まだ続きます"] },
+    produce: { prompt: "Interrupt to correct a safety-critical misunderstanding", modelAnswer: "途中で申し訳ありません。安全に関わる点なので、一点訂正させてください。" },
+    reflect: { japanese: "発言が重なったら、相手に先を譲ります。", reading: "If we overlap, I yield to the other speaker.", note: "Repair timing without abandoning the important point." },
+  }),
+  b2Lesson({
+    id: "b2-register-mismatch", curriculumNodeId: "b2-module-register-shifts", durationMinutes: 40,
+    skillIds: ["listening", "speaking", "interaction", "pragmatics"], title: "Repair a register mismatch", canDo: "Recognize when wording sounds too distant, casual, or forceful and restate it without derailing the exchange.",
+    input: { japanese: "少し硬い言い方になってしまいました。お願いしたいのは、今日中の確認です。", reading: "That came out rather formal. What I am asking for is confirmation today.", note: "A brief metalinguistic repair acknowledges tone and restores the concrete intent." },
+    notice: { japanese: "硬すぎる　｜　くだけすぎる　｜　強く聞こえる　｜　曖昧になる", reading: "too formal | too casual | sounds forceful | becomes vague", note: "Repair the effect that matters rather than apologizing indefinitely." },
+    retrieve: { prompt: "What concrete intent is restated?", answer: "今日中の確認", distractors: ["形式についての議論", "依頼の撤回"] },
+    produce: { prompt: "Restate an overly direct refusal respectfully", modelAnswer: "強い言い方になってしまい、すみません。今回は対応できないという意味です。" },
+    reflect: { japanese: "言い方より内容が伝わっていなければ、まず内容を直します。", reading: "If the content was not understood, I repair that before style.", note: "Interaction repair prioritizes shared meaning." },
+  }),
+];

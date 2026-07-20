@@ -11,8 +11,12 @@ const ExplanationLocaleContext = createContext<{
   setExplanationLocale: (locale: LocaleId) => void;
 } | null>(null);
 
-export function ExplanationLocaleProvider({ children }: { children: ReactNode }) {
-  const explanationLocale = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+export function ExplanationLocaleProvider({ children, initialLocale = productConfig.defaultLocale }: { children: ReactNode; initialLocale?: LocaleId }) {
+  const explanationLocale = useSyncExternalStore(
+    subscribe,
+    () => getSnapshot(initialLocale),
+    () => initialLocale,
+  );
   const setExplanationLocale = useCallback((locale: LocaleId) => {
     window.localStorage.setItem(productConfig.privacy.explanationLocaleStorageKey, locale);
     window.dispatchEvent(new Event(explanationLocaleChangeEvent));
@@ -45,11 +49,7 @@ function subscribe(onStoreChange: () => void) {
   };
 }
 
-function getSnapshot(): LocaleId {
+function getSnapshot(fallbackLocale: LocaleId): LocaleId {
   const stored = window.localStorage.getItem(productConfig.privacy.explanationLocaleStorageKey) as LocaleId | null;
-  return productConfig.locales.some((locale) => locale.id === stored) ? stored as LocaleId : productConfig.defaultLocale;
-}
-
-function getServerSnapshot(): LocaleId {
-  return productConfig.defaultLocale;
+  return productConfig.locales.some((locale) => locale.id === stored) ? stored as LocaleId : fallbackLocale;
 }

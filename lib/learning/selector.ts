@@ -20,6 +20,11 @@ export function selectNextActivity(
 ): ActivitySelection | null {
   const nodesById = new Map(curriculum.nodes.map((node) => [node.id, node]));
   const path = curriculum.paths.find((candidate) => candidate.id === evidence.activePathId) ?? curriculum.paths[0];
+  const completedAssessmentStages = new Set(
+    curriculum.nodes
+      .filter((node) => ["assessment", "human-evaluation", "certification"].includes(node.type) && evidence.completedNodeIds.has(node.id))
+      .map((node) => node.stageId),
+  );
 
   for (const nodeId of evidence.dueReviewNodeIds) {
     const node = nodesById.get(nodeId);
@@ -32,7 +37,10 @@ export function selectNextActivity(
 
   if (weakSkill) {
     const remediation = curriculum.nodes.find(
-      (node) => node.type === "remediation" && node.skillIds.includes(weakSkill) && isUnlocked(node.id, curriculum, evidence),
+      (node) => node.type === "remediation"
+        && !completedAssessmentStages.has(node.stageId)
+        && node.skillIds.includes(weakSkill)
+        && isUnlocked(node.id, curriculum, evidence),
     );
     if (remediation) return { node: remediation, reason: "remediation" };
   }

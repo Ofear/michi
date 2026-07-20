@@ -2,11 +2,14 @@ import { NextResponse } from "next/server";
 import { getChatGPTUser } from "@/app/chatgpt-auth";
 import { canonicalCurriculum } from "@/content/curriculum-graph";
 import { getDb } from "@/db";
-import { learnerEvents } from "@/db/schema";
+import { learnerEvents, reviewCards } from "@/db/schema";
 import { learningEventSchema } from "@/lib/learning/event-schema";
+import { normalizeLearningEventPayload } from "@/lib/learning/event-reference";
 import { ensureLearnerProfile } from "@/lib/learner/profile";
+import { CurriculumPackageUnavailableError, getCurriculumPackage } from "@/lib/curriculum/package";
 import { apiError } from "@/lib/http/api-error";
 import { traceOperation } from "@/lib/observability/telemetry";
+import { reviewProjectionSchema } from "@/lib/learning/review-card";
 
 export async function POST(request: Request) {
   const user = await getChatGPTUser();
@@ -16,14 +19,33 @@ export async function POST(request: Request) {
   if (!parsed.success) {
     return apiError(request, "INVALID_LEARNING_EVENT", "invalid", 400, { fields: parsed.error.flatten().fieldErrors });
   }
-  if (parsed.data.curriculumVersionId !== canonicalCurriculum.id) {
+  const profile = await ensureLearnerProfile(user.email, canonicalCurriculum.id);
+  if (!profile) return apiError(request, "LEARNER_PROFILE_UNAVAILABLE", "server", 500);
+  if (parsed.data.curriculumVersionId !== profile.curriculumVersionId) {
     return apiError(request, "CURRICULUM_VERSION_CONFLICT", "conflict", 409);
+  }
+  let curriculumPackage;
+  try {
+    curriculumPackage = await getCurriculumPackage(profile.curriculumVersionId);
+  } catch (error) {
+    if (error instanceof CurriculumPackageUnavailableError) return apiError(request, "CURRICULUM_VERSION_UNAVAILABLE", "conflict", 409);
+    throw error;
+  }
+  const normalizedPayload = normalizeLearningEventPayload(parsed.data, curriculumPackage.lessons, curriculumPackage.scenarios);
+  if (!normalizedPayload.success) {
+    return apiError(request, normalizedPayload.code, "invalid", 400);
+  }
+  const reviewProjection = parsed.data.eventType === "review-rated"
+    ? reviewProjectionSchema.safeParse(normalizedPayload.payload)
+    : null;
+  if (reviewProjection && !reviewProjection.success) {
+    return apiError(request, "INVALID_REVIEW_RESULT", "invalid", 400, { fields: reviewProjection.error.flatten().fieldErrors });
+  }
+  if (reviewProjection?.success && !parsed.data.nodeId) {
+    return apiError(request, "REVIEW_NODE_REQUIRED", "invalid", 400);
   }
 
   const db = getDb();
-  const profile = await ensureLearnerProfile(user.email, parsed.data.curriculumVersionId);
-  if (!profile) return apiError(request, "LEARNER_PROFILE_UNAVAILABLE", "server", 500);
-
   const result = await traceOperation("learning.event.write", {
     "correlation.id": request.headers.get("x-correlation-id") ?? "unassigned",
     "curriculum.version": parsed.data.curriculumVersionId,
@@ -37,8 +59,27 @@ export async function POST(request: Request) {
       curriculumVersionId: parsed.data.curriculumVersionId,
       nodeId: parsed.data.nodeId,
       occurredAt: parsed.data.occurredAt,
-      payloadJson: parsed.data.payload,
+      payloadJson: normalizedPayload.payload,
     }).onConflictDoNothing().returning({ id: learnerEvents.id }));
+
+  if (result.length > 0 && reviewProjection?.success && parsed.data.nodeId) {
+    const projection = reviewProjection.data;
+    await db.insert(reviewCards).values({
+      id: crypto.randomUUID(),
+      learnerId: profile.id,
+      contentId: projection.reviewItemId,
+      cardJson: { ...projection.card, nodeId: parsed.data.nodeId },
+      dueAt: projection.dueAt,
+      updatedAt: new Date().toISOString(),
+    }).onConflictDoUpdate({
+      target: [reviewCards.learnerId, reviewCards.contentId],
+      set: {
+        cardJson: { ...projection.card, nodeId: parsed.data.nodeId },
+        dueAt: projection.dueAt,
+        updatedAt: new Date().toISOString(),
+      },
+    });
+  }
 
   return NextResponse.json({ accepted: true, duplicate: result.length === 0 }, { status: result.length === 0 ? 200 : 201 });
 }

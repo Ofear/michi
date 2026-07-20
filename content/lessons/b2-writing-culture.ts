@@ -1,0 +1,78 @@
+import { defineCommunicationLesson, type CommunicationLessonSeed } from "@/content/lessons/define-communication-lesson";
+
+const b2Lesson = (seed: Omit<CommunicationLessonSeed, "stageId">) => defineCommunicationLesson({ ...seed, stageId: "b2" });
+
+export const b2WritingCultureLessons = [
+  b2Lesson({
+    id: "b2-writing-reader-purpose", curriculumNodeId: "b2-module-formal-writing", durationMinutes: 45,
+    skillIds: ["writing", "reading", "register", "pragmatics"], title: "Design for reader and purpose", canDo: "Choose structure, detail, and formality for a defined reader and practical outcome.",
+    input: { japanese: "本メールでは、実施延期の理由と新しい日程案をご説明し、ご承認をお願い申し上げます。", reading: "This message explains the reason for postponement and the new schedule proposal, and requests your approval.", note: "The opening tells the reader why the document exists and what decision is requested." },
+    notice: { japanese: "読者　｜　目的　｜　必要な判断　｜　前提知識", reading: "reader | purpose | requested decision | assumed knowledge", note: "Include what this reader needs to act, not everything the writer knows." },
+    retrieve: { prompt: "What action does the writer request?", answer: "新しい日程案の承認", distractors: ["延期理由の削除", "会議の即時中止"] },
+    produce: { prompt: "Open a note that explains a delay and requests a choice", modelAnswer: "本件では、納品遅延の原因をご説明し、二つの対応案からご選択をお願いいたします。" },
+    reflect: { japanese: "この読者が次に判断するための情報は十分ですか。", reading: "Does this reader have enough information for the next decision?", note: "Evaluate the document by the action it enables." },
+  }),
+  b2Lesson({
+    id: "b2-writing-request", curriculumNodeId: "b2-module-formal-writing", durationMinutes: 45,
+    skillIds: ["writing", "kanji", "grammar", "register"], title: "Write a bounded formal request", canDo: "State context, requested action, deadline, and room for alternatives without hiding the ask.",
+    input: { japanese: "恐れ入りますが、添付資料を火曜日までにご確認いただけますでしょうか。難しい場合は、可能な日程をお知らせください。", reading: "Could you please review the attachment by Tuesday? If that is difficult, please advise a feasible date.", note: "Courtesy frames a concrete action and a genuine route to renegotiate timing." },
+    notice: { japanese: "背景　＋　依頼　＋　期限　＋　代替案", reading: "context + request + deadline + alternative", note: "Excessive cushioning can make responsibility and deadlines ambiguous." },
+    retrieve: { prompt: "What should the recipient do if Tuesday is difficult?", answer: "可能な日程を知らせる", distractors: ["依頼を無視する", "資料を削除する"] },
+    produce: { prompt: "Request a corrected estimate by Friday with an alternative", modelAnswer: "恐れ入りますが、修正した見積書を金曜日までにお送りいただけますか。難しい場合は、送付可能日をご連絡ください。" },
+    reflect: { japanese: "依頼する行動と期限を一度で見つけられますか。", reading: "Can the requested action and deadline be found at a glance?", note: "Politeness and operational clarity reinforce each other." },
+  }),
+  b2Lesson({
+    id: "b2-writing-explanation", curriculumNodeId: "b2-module-formal-writing", durationMinutes: 45,
+    skillIds: ["writing", "kanji", "grammar", "pragmatics"], title: "Explain cause without evasion", canDo: "Distinguish verified cause, impact, responsibility, and corrective action in formal writing.",
+    input: { japanese: "確認手順の不足により、誤った数値を掲載しました。該当箇所を訂正し、今後は公開前の二重確認を実施します。", reading: "An insufficient verification process led us to publish an incorrect figure. We corrected it and will add a two-person prepublication check.", note: "The explanation names the process failure, affected fact, correction, and prevention." },
+    notice: { japanese: "確認済みの原因　｜　影響　｜　訂正　｜　再発防止", reading: "verified cause | impact | correction | prevention", note: "Do not use passive language to erase ownership or claim a cause that has not been established." },
+    retrieve: { prompt: "What prevention is promised?", answer: "公開前の二重確認", distractors: ["数値を使わない", "原因を非公開にする"] },
+    produce: { prompt: "Write a concise correction for a wrong meeting date", modelAnswer: "当方の入力ミスにより、会議日を誤ってご案内しました。正しくは12日です。送信前の確認手順を見直します。" },
+    reflect: { japanese: "事実、推測、今後の約束を区別して書きます。", reading: "I distinguish facts, inference, and future commitments.", note: "Readers need to know the evidence status of each claim." },
+  }),
+  b2Lesson({
+    id: "b2-writing-position", curriculumNodeId: "b2-module-formal-writing", durationMinutes: 45,
+    skillIds: ["writing", "reading", "kanji", "grammar"], title: "Write a supported position", canDo: "Present a recommendation with criteria, evidence, a counterpoint, and a proportionate conclusion.",
+    input: { japanese: "段階導入を提案します。初期費用を抑え、利用データを得られるためです。一括導入より時間はかかりますが、失敗時の影響を限定できます。", reading: "I recommend phased adoption because it limits initial cost and yields usage data. It takes longer than full adoption but contains the impact of failure.", note: "The recommendation states benefits, acknowledges a real cost, and ties the conclusion to risk." },
+    notice: { japanese: "提案　＋　判断基準　＋　根拠　＋　反対材料　＋　結論", reading: "proposal + criteria + evidence + counterpoint + conclusion", note: "A fair counterpoint strengthens rather than weakens a defensible recommendation." },
+    retrieve: { prompt: "What disadvantage is acknowledged?", answer: "一括導入より時間がかかる", distractors: ["利用データが得られない", "初期費用が必ず増える"] },
+    produce: { prompt: "Recommend a pilot while naming one drawback", modelAnswer: "まず一地域での試験を提案します。全体開始は遅れますが、問題を小さい範囲で確認できます。" },
+    reflect: { japanese: "反対意見の最も強い点を正確に扱いましたか。", reading: "Did I represent the strongest counterargument accurately?", note: "Supported writing is not advocacy by omission." },
+  }),
+  b2Lesson({
+    id: "b2-culture-variation", curriculumNodeId: "b2-module-culture-regions", durationMinutes: 35,
+    skillIds: ["listening", "interaction", "vocabulary", "pragmatics"], title: "Recognize variation without stereotyping", canDo: "Treat an unfamiliar regional or social form as evidence to clarify, not as a fixed trait of every speaker.",
+    input: { japanese: "地域によって同じ表現でも使い方が違うことがあります。今の意味は、ここに置いてもいいということですか。", reading: "The same expression can be used differently by region. Do you mean it is okay to place this here?", note: "The learner notices variation and checks the local meaning in the present interaction." },
+    notice: { japanese: "観察した形　｜　この場の意味　｜　話者差　｜　地域差", reading: "observed form | meaning here | speaker variation | regional variation", note: "One encounter does not establish how all people in a region speak." },
+    retrieve: { prompt: "What is the safest response to an unfamiliar form?", answer: "この場での意味を確認する", distractors: ["地域全体の性格を決める", "聞かなかったことにする"] },
+    produce: { prompt: "Check whether an unfamiliar word means ‘put away’", modelAnswer: "すみません。今の言葉は、ここを片づけるという意味ですか。" },
+    reflect: { japanese: "個人差と地域差を分けて考えます。", reading: "I distinguish individual from regional variation.", note: "Keep cultural explanations revisable and specific." },
+  }),
+  b2Lesson({
+    id: "b2-culture-listening", curriculumNodeId: "b2-module-culture-regions", durationMinutes: 35,
+    skillIds: ["listening", "interaction", "pragmatics", "register"], title: "Adapt listening to a regional feature", canDo: "Use context, paraphrase, and targeted confirmation when pronunciation or vocabulary differs from the learned standard.",
+    input: { japanese: "全部は聞き取れませんでしたが、明日の朝は道が混むということですか。", reading: "I did not catch everything, but do you mean the roads will be busy tomorrow morning?", note: "A meaning-based check avoids asking the speaker to imitate textbook Japanese." },
+    notice: { japanese: "聞こえた内容語　＋　状況　＋　推測を確認", reading: "heard content words + context + verify inference", note: "Regional listening is an interaction skill, not a catalogue of sound substitutions." },
+    retrieve: { prompt: "What does the learner confirm?", answer: "明日の朝は道が混む", distractors: ["標準語で話すべきだ", "今日は道が閉まる"] },
+    produce: { prompt: "Confirm that the last bus leaves early", modelAnswer: "つまり、最終バスはいつもより早く出るということですか。" },
+    reflect: { japanese: "分からない形より、必要な行動を先に確認します。", reading: "I confirm the needed action before analyzing every unfamiliar form.", note: "Real-time comprehension prioritizes consequences." },
+  }),
+  b2Lesson({
+    id: "b2-culture-expectation", curriculumNodeId: "b2-module-culture-regions", durationMinutes: 35,
+    skillIds: ["interaction", "speaking", "pragmatics", "register"], title: "Negotiate different expectations", canDo: "Surface assumptions about timing, participation, or hospitality and agree on a workable local practice.",
+    input: { japanese: "こちらでは開始前に全員で準備するんですね。私は何時に来て、何を担当すればいいですか。", reading: "Here everyone prepares before the start, correct? What time should I come and what should I handle?", note: "The learner converts an observed norm into concrete expectations rather than guessing obligation." },
+    notice: { japanese: "観察　→　確認　→　自分の条件　→　合意", reading: "observe → confirm → state constraints → agree", note: "Cultural adaptation can include a respectful boundary." },
+    retrieve: { prompt: "What two details are requested?", answer: "来る時間と担当", distractors: ["地域の歴史と人口", "全員の年齢"] },
+    produce: { prompt: "Ask what to bring to a neighborhood event", modelAnswer: "この行事では各自で何か持ってくるんですか。私は何を用意すればいいですか。" },
+    reflect: { japanese: "暗黙の期待を、具体的な行動として確認します。", reading: "I confirm implicit expectations as concrete actions.", note: "Clarity prevents both overcompliance and accidental refusal." },
+  }),
+  b2Lesson({
+    id: "b2-culture-update", curriculumNodeId: "b2-module-culture-regions", durationMinutes: 35,
+    skillIds: ["reading", "interaction", "pragmatics", "vocabulary"], title: "Update a cultural interpretation", canDo: "Revise a cultural explanation when local evidence or a speaker’s account contradicts an earlier assumption.",
+    input: { japanese: "以前は年齢の違いだと思っていましたが、皆さんの説明を聞くと、この団体独自の習慣のようです。", reading: "I thought it was an age difference, but after hearing everyone’s explanations, it seems to be this organization’s own custom.", note: "The interpretation narrows as better evidence becomes available." },
+    notice: { japanese: "最初の仮説　｜　新しい証拠　｜　修正した範囲　｜　残る不確実性", reading: "initial hypothesis | new evidence | revised scope | remaining uncertainty", note: "A good cultural model records what changed and what is still unknown." },
+    retrieve: { prompt: "How did the explanation change?", answer: "年齢差から団体独自の習慣へ", distractors: ["習慣から法律へ", "団体差から全国共通へ"] },
+    produce: { prompt: "Correct a claim that a practice is national", modelAnswer: "全国共通だと思っていましたが、今の話では、この地域でも家庭によって違うようです。" },
+    reflect: { japanese: "文化の説明は結論ではなく、更新できる仮説です。", reading: "A cultural explanation is an updatable hypothesis, not a final verdict.", note: "This posture supports accurate and respectful interaction." },
+  }),
+];
